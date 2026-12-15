@@ -5,8 +5,11 @@ import About from "@/components/sections/About";
 import Stats from "@/components/sections/Stats";
 import Services from "@/components/sections/Services";
 import Skills from "@/components/sections/Skills";
+import AiToolkit from "@/components/sections/AiToolkit";
 import Github from "@/components/sections/Github";
+import Achievements from "@/components/sections/Achievements";
 import Education from "@/components/sections/Education";
+import Strengths from "@/components/sections/Strengths";
 import Footer from "@/components/sections/Footer";
 
 export default function HomePage() {
@@ -23,8 +26,11 @@ export default function HomePage() {
         <Stats />
         <Services />
         <Skills />
+        <AiToolkit />
         <Github />
+        <Achievements />
         <Education />
+        <Strengths />
       </main>
       <Footer />
     </div>
