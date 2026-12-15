@@ -8,11 +8,11 @@ export const metadata: Metadata = {
   title: site.title,
   description: site.description,
   authors: [{ name: site.name, url: site.url }],
-  keywords: ["Abdalla Ahmed", "Full Stack Developer", "React Developer", "Next.js Developer", "Web Developer", "Portfolio"],
+  keywords: ["Mahera Keshan", "Full-Stack Developer", "Software Engineer", "React Developer", "Next.js Developer", "Node.js", "ASP.NET", "AI", "NLP", "Sri Lanka", "Portfolio"],
   alternates: { canonical: "/en" },
   robots: { index: true, follow: true },
-  openGraph: { title: site.title, description: site.description, url: "/en", siteName: "Abdalla Ahmed Portfolio", locale: "en_US", type: "website" },
-  twitter: { card: "summary_large_image", creator: "@abdalla_3077", title: site.title, description: site.description },
+  openGraph: { title: site.title, description: site.description, url: "/en", siteName: "Mahera Keshan Portfolio", locale: "en_US", type: "website" },
+  twitter: { card: "summary_large_image", title: site.title, description: site.description },
 };
 
 export const viewport: Viewport = {

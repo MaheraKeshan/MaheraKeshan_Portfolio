@@ -1,21 +1,18 @@
 export const site = {
-  name: "Abdalla Ahmed",
-  title: "Abdalla Ahmed | Full Stack Developer",
+  name: "Mahera Keshan",
+  title: "Mahera Keshan | Full-Stack Developer",
   description:
-    "Portfolio of Abdalla Ahmed, a Full Stack Developer specializing in React, Next.js, and modern web technologies.",
-  url: "https://www.abdallaahmed.icu",
-  email: "info@abdallaahmed.icu",
-  calUrl: "https://cal.com/abdullah-ahmed-ssjoni",
-  whatsappUrl: "https://api.whatsapp.com/send?phone=2001024131345",
-  github: "abdalla-3077",
-  linkedin: "https://www.linkedin.com/in/abdalla-ahmed-int/",
-  twitter: "https://twitter.com/abdalla_3077",
-  careerStart: 2020,
+    "Portfolio of Mahera Keshan, a Software Engineering graduate and Full-Stack Developer specializing in React, Next.js, Node.js, ASP.NET and AI-powered features.",
+  url: "https://github.com/MaheraKeshan",
+  email: "mahera.keshan0@gmail.com",
+  phone: "+94 77 600 6217",
+  location: "Colombo, Sri Lanka",
+  github: "MaheraKeshan",
+  linkedin: "https://www.linkedin.com/in/mahera-keshan-4611a632b",
+  careerStart: 2023,
 } as const;
 
 // Public APIs the page reads from (all optional - the UI falls back to bundled data).
 export const api = {
-  status: "https://portfolio-status-api.abd0102413.workers.dev/status",
   githubContributions: `https://github-contributions-api.jogruber.de/v4/${site.github}`,
-  huggingFaceModels: `https://huggingface.co/api/models?author=${site.github}`,
 } as const;

@@ -52,7 +52,7 @@ export default function Header() {
             {" "}
             <Link
               className="fom-logo-link"
-              aria-label="Abdalla Ahmed"
+              aria-label="Mahera Keshan"
               href="/en"
             >
               <span className="fom-logo-mark" aria-hidden="true">
@@ -228,9 +228,9 @@ export default function Header() {
                       </li>{" "}
                       <li>
                         {" "}
-                        <Link className="fom-link" href="/en/blog">
-                          <span>Blog</span>
-                        </Link>{" "}
+                        <a href="#skills" className="fom-link">
+                          <span>Skills</span>
+                        </a>{" "}
                       </li>{" "}
                       <li>
                         {" "}
@@ -253,30 +253,6 @@ export default function Header() {
                       {" "}
                       <li>
                         {" "}
-                        <Link className="fom-link" href="/en/projects">
-                          <span>All work</span>
-                        </Link>{" "}
-                      </li>{" "}
-                      <li>
-                        {" "}
-                        <Link className="fom-link" href="/en/models">
-                          <span>AI Models</span>
-                        </Link>{" "}
-                      </li>{" "}
-                      <li>
-                        {" "}
-                        <Link className="fom-link" href="/en/certificates">
-                          <span>Certificates</span>
-                        </Link>{" "}
-                      </li>{" "}
-                      <li>
-                        {" "}
-                        <Link className="fom-link" href="/en/archive">
-                          <span>Archive</span>
-                        </Link>{" "}
-                      </li>{" "}
-                      <li>
-                        {" "}
                         <Link className="fom-link" href="/en/cv">
                           <span>CV / Resume</span>
                         </Link>{" "}
@@ -284,20 +260,12 @@ export default function Header() {
                       <li>
                         {" "}
                         <a
-                          href="https://cal.com/abdullah-ahmed-ssjoni"
-                          target="_blank"
-                          rel="noreferrer"
-                          aria-label="Book a call with Abdalla"
+                          href="mailto:mahera.keshan0@gmail.com"
+                          aria-label="Email Mahera Keshan"
                           className="fom-link"
                         >
-                          <span>Book a call</span>
+                          <span>Email me</span>
                         </a>{" "}
-                      </li>{" "}
-                      <li>
-                        {" "}
-                        <Link className="fom-link" href="/en/report-issue">
-                          <span>Report issue</span>
-                        </Link>{" "}
                       </li>{" "}
                     </ul>{" "}
                   </section>{" "}
@@ -315,7 +283,7 @@ export default function Header() {
                       <li>
                         {" "}
                         <a
-                          href="https://github.com/abdalla-3077"
+                          href="https://github.com/MaheraKeshan"
                           target="_blank"
                           rel="noreferrer"
                           className="fom-link"
@@ -326,7 +294,7 @@ export default function Header() {
                       <li>
                         {" "}
                         <a
-                          href="https://www.linkedin.com/in/abdalla-ahmed-int/"
+                          href="https://www.linkedin.com/in/mahera-keshan-4611a632b"
                           target="_blank"
                           rel="noreferrer"
                           className="fom-link"
@@ -337,19 +305,7 @@ export default function Header() {
                       <li>
                         {" "}
                         <a
-                          href="https://api.whatsapp.com/send?phone=2001024131345"
-                          target="_blank"
-                          rel="noreferrer"
-                          aria-label="Contact Abdalla on WhatsApp"
-                          className="fom-link"
-                        >
-                          <span>WhatsApp</span>
-                        </a>{" "}
-                      </li>{" "}
-                      <li>
-                        {" "}
-                        <a
-                          href="mailto:info@abdallaahmed.icu"
+                          href="mailto:mahera.keshan0@gmail.com"
                           className="fom-link"
                         >
                           <span>Email</span>
@@ -497,33 +453,8 @@ export default function Header() {
                         </button>{" "}
                       </div>{" "}
                     </div>{" "}
-                  </section>{" "}
-                  <section
-                    className="fom-group fom-legal"
-                    aria-labelledby="_R_15f6ivb_-legal"
-                  >
-                    {" "}
-                    <h2 id="_R_15f6ivb_-legal" className="fom-group-title">
-                      {" "}
-                      Legal{" "}
-                    </h2>{" "}
-                    <ul className="fom-list">
-                      {" "}
-                      <li>
-                        {" "}
-                        <Link className="fom-link" href="/en/privacy">
-                          <span>Privacy Policy</span>
-                        </Link>{" "}
-                      </li>{" "}
-                      <li>
-                        {" "}
-                        <Link className="fom-link" href="/en/cookie-policy">
-                          <span>Cookie Policy</span>
-                        </Link>{" "}
-                      </li>{" "}
-                    </ul>{" "}
-                  </section>{" "}
-                </div>{" "}
+                </section>{" "}
+              </div>{" "}
               </div>{" "}
             </div>{" "}
           </div>{" "}

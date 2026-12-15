@@ -1,5 +1,4 @@
 import AvailabilityBadge from "@/components/ui/AvailabilityBadge";
-import IntroVideoButton from "@/components/ui/IntroVideoButton";
 
 import Link from "next/link";
 
@@ -23,22 +22,23 @@ export default function Hero() {
                 <AvailabilityBadge />
               </span>
               <span className="text-xs font-medium text-muted">
-                Independent developer / Cairo
+                Full-Stack Developer · Colombo, Sri Lanka
               </span>{" "}
             </div>{" "}
             <h1 className="portfolio-hero-title text-foreground">
               {" "}
               <span className="block overflow-hidden pb-[0.06em]">
-                <span className="block">I build systems</span>
+                <span className="block">I build full-stack</span>
               </span>
               <span className="block overflow-hidden pb-[0.1em]">
-                <span className="block">people remember.</span>
+                <span className="block">apps with AI inside.</span>
               </span>{" "}
             </h1>{" "}
             <p className="text-base md:text-lg text-muted leading-relaxed max-w-[50ch]">
               {" "}
-              Turning ideas into useful products with clean code, great design,
-              and a focus on real impact.{" "}
+              Software Engineering graduate crafting MERN, Next.js and ASP.NET
+              applications with RESTful APIs, real-time features and AI-powered
+              tools — open to full-stack or AI-focused internships.{" "}
             </p>{" "}
             <div className="hero-ctas flex flex-wrap items-center gap-3 sm:gap-4">
               {" "}
@@ -47,9 +47,9 @@ export default function Hero() {
                   className="group inline-flex items-center justify-center gap-2 min-h-[48px] px-6 py-3 rounded-full font-semibold text-sm md:text-base transition-[transform,background-color,border-color,box-shadow,color] duration-300 ease-[cubic-bezier(0.16,1,0.3,1)] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-primary touch-manipulation select-none active:scale-[0.97] bg-primary text-primary-foreground hover:bg-primary-strong shadow-lg shadow-primary/20"
                   target="_blank"
                   rel="noreferrer"
-                  href="https://cal.com/abdullah-ahmed-ssjoni"
+                  href="mailto:mahera.keshan0@gmail.com"
                 >
-                  Book a call
+                  Get in touch
                   <span
                     className="inline-flex shrink-0 transition-transform duration-300 group-hover:scale-110"
                     aria-hidden="true"
@@ -127,9 +127,9 @@ export default function Hero() {
               <span className="inline-block" tabIndex={0}>
                 <Link
                   className="group inline-flex items-center justify-center gap-2 min-h-[48px] px-6 py-3 rounded-full font-semibold text-sm md:text-base transition-[transform,background-color,border-color,box-shadow,color] duration-300 ease-[cubic-bezier(0.16,1,0.3,1)] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-primary touch-manipulation select-none active:scale-[0.97] px-0 py-2 text-foreground font-medium portfolio-link ms-1"
-                  href="/en/cv/ats"
+                  href="/en/cv"
                 >
-                  Download CV
+                  View CV
                   <span
                     className="inline-flex shrink-0 transition-transform duration-300 group-hover:scale-110"
                     aria-hidden="true"
@@ -228,9 +228,9 @@ export default function Hero() {
                     src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/docker/docker-original.svg"
                   />
                 </span>
-                <span title="Linux" className="inline-flex items-center">
+                <span title="Git" className="inline-flex items-center">
                   <img
-                    alt="Linux"
+                    alt="Git"
                     loading="lazy"
                     width="22"
                     height="22"
@@ -238,7 +238,7 @@ export default function Hero() {
                     data-nimg="1"
                     className="h-[22px] w-[22px] opacity-70 transition duration-300 hover:opacity-100"
                     style={{ color: "transparent" }}
-                    src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/linux/linux-original.svg"
+                    src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/git/git-original.svg"
                   />
                 </span>
               </span>{" "}
@@ -249,7 +249,7 @@ export default function Hero() {
             <div className="relative aspect-[4/5] rounded-3xl overflow-hidden border border-border shadow-2xl bg-card-bg">
               {" "}
               <img
-                alt="Abdalla Ahmed"
+                alt="Mahera Keshan"
                 fetchPriority="high"
                 decoding="async"
                 data-nimg="fill"
@@ -264,13 +264,12 @@ export default function Hero() {
                   bottom: "0",
                   color: "transparent",
                 }}
-                src="https://res.cloudinary.com/dlip0ddrk/image/upload/v1780065697/portfolio/components/f2YU5Sp.jpg"
+                src="/images/hero-illustration.png"
               />{" "}
               <div
                 aria-hidden="true"
                 className="pointer-events-none absolute inset-x-0 bottom-0 h-32 bg-gradient-to-t from-black/70 via-black/25 to-transparent"
               ></div>{" "}
-              <IntroVideoButton />{" "}
             </div>{" "}
           </div>{" "}
         </div>{" "}

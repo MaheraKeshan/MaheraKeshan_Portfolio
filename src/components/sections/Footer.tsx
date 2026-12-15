@@ -46,40 +46,40 @@ export default function Footer() {
                 {" "}
                 <li>
                   {" "}
-                  <Link
+                  <a
                     className="hover:text-primary hover:underline underline-offset-4 transition-colors"
-                    href="/en/projects"
+                    href="#projects"
                   >
-                    All work
-                  </Link>{" "}
-                </li>{" "}
+                    Projects
+                  </a>{" "}
+                </li>
+                <li>
+                  {" "}
+                  <a
+                    className="hover:text-primary hover:underline underline-offset-4 transition-colors"
+                    href="#skills"
+                  >
+                    Skills
+                  </a>{" "}
+                </li>
+                <li>
+                  {" "}
+                  <a
+                    className="hover:text-primary hover:underline underline-offset-4 transition-colors"
+                    href="#github"
+                  >
+                    GitHub Activity
+                  </a>{" "}
+                </li>
                 <li>
                   {" "}
                   <Link
                     className="hover:text-primary hover:underline underline-offset-4 transition-colors"
-                    href="/en/certificates"
+                    href="/en/cv"
                   >
-                    Certificates
+                    CV / Resume
                   </Link>{" "}
-                </li>{" "}
-                <li>
-                  {" "}
-                  <Link
-                    className="hover:text-primary hover:underline underline-offset-4 transition-colors"
-                    href="/en/blog"
-                  >
-                    Blog
-                  </Link>{" "}
-                </li>{" "}
-                <li>
-                  {" "}
-                  <Link
-                    className="hover:text-primary hover:underline underline-offset-4 transition-colors"
-                    href="/en/archive"
-                  >
-                    Archive
-                  </Link>{" "}
-                </li>{" "}
+                </li>
               </ul>{" "}
             </div>{" "}
             <div className="flex flex-col items-center sm:items-start gap-2.5">
@@ -93,7 +93,7 @@ export default function Footer() {
                 <li>
                   {" "}
                   <a
-                    href="https://github.com/abdalla-3077"
+                    href="https://github.com/MaheraKeshan"
                     target="_blank"
                     rel="noreferrer"
                     className="hover:text-primary hover:underline underline-offset-4 transition-colors"
@@ -104,7 +104,7 @@ export default function Footer() {
                 <li>
                   {" "}
                   <a
-                    href="https://www.linkedin.com/in/abdalla-ahmed-int/"
+                    href="https://www.linkedin.com/in/mahera-keshan-4611a632b"
                     target="_blank"
                     rel="noreferrer"
                     className="hover:text-primary hover:underline underline-offset-4 transition-colors"
@@ -115,7 +115,7 @@ export default function Footer() {
                 <li>
                   {" "}
                   <a
-                    href="mailto:info@abdallaahmed.icu"
+                    href="mailto:mahera.keshan0@gmail.com"
                     className="hover:text-primary hover:underline underline-offset-4 transition-colors"
                   >
                     Email
@@ -124,12 +124,10 @@ export default function Footer() {
                 <li>
                   {" "}
                   <a
-                    href="https://api.whatsapp.com/send?phone=2001024131345"
-                    target="_blank"
-                    rel="noreferrer"
+                    href="tel:+94776006217"
                     className="hover:text-primary hover:underline underline-offset-4 transition-colors"
                   >
-                    WhatsApp
+                    Phone
                   </a>{" "}
                 </li>{" "}
               </ul>{" "}
@@ -142,7 +140,7 @@ export default function Footer() {
               </h3>{" "}
               <ul className="flex flex-col gap-1.5 text-[0.95rem] font-medium text-foreground/80">
                 {" "}
-                <li>Cairo, Egypt · UTC+2</li>{" "}
+                <li>Colombo, Sri Lanka · UTC+5:30</li>{" "}
                 <li className="inline-flex items-center justify-center sm:justify-start gap-2 font-mono text-[0.84rem] text-secondary">
                   {" "}
                   <span
@@ -156,12 +154,10 @@ export default function Footer() {
                 <li>
                   {" "}
                   <a
-                    href="https://cal.com/abdullah-ahmed-ssjoni"
-                    target="_blank"
-                    rel="noreferrer"
+                    href="mailto:mahera.keshan0@gmail.com"
                     className="inline-flex items-center gap-1 text-primary hover:text-primary-strong hover:underline underline-offset-4 transition-colors font-semibold"
                   >
-                    <span>Book a 1:1 call</span>
+                    <span>Get in touch</span>
                     <svg
                       xmlns="http://www.w3.org/2000/svg"
                       width="14"
@@ -204,7 +200,7 @@ export default function Footer() {
                 <input
                   id="footer-cli-input"
                   type="text"
-                  placeholder="info@abdallaahmed.icu or 'help'"
+                  placeholder="mahera.keshan0@gmail.com or 'help'"
                   autoComplete="off"
                   spellCheck="false"
                   className="nudge-footer-input"
@@ -221,7 +217,7 @@ export default function Footer() {
         <div dir="ltr" className="nudge-footer-stage mt-10 md:mt-14">
           {" "}
           <div className="nudge-footer-wordmark" aria-hidden="true">
-            ABDALLA
+            MAHERA
           </div>{" "}
           <div
             aria-hidden="true"
@@ -581,40 +577,13 @@ export default function Footer() {
           {" "}
           <p className="text-center sm:text-start">
             {" "}
-            © 2026 Abdalla Ahmed. All rights reserved.{" "}
+            © 2026 Mahera Keshan. All rights reserved.{" "}
           </p>{" "}
           <div className="flex flex-wrap items-center justify-center gap-x-3 gap-y-1">
             {" "}
             <Link
-              className="hover:text-foreground hover:underline underline-offset-4 transition-colors"
-              href="/en/privacy"
-            >
-              Privacy Policy
-            </Link>
-            <span aria-hidden="true" className="opacity-50">
-              ·
-            </span>
-            <Link
-              className="hover:text-foreground hover:underline underline-offset-4 transition-colors"
-              href="/en/cookie-policy"
-            >
-              Cookie Policy
-            </Link>
-            <span aria-hidden="true" className="opacity-50">
-              ·
-            </span>
-            <Link
-              className="hover:text-foreground hover:underline underline-offset-4 transition-colors"
-              href="/en/report-issue"
-            >
-              Report issue
-            </Link>
-            <span aria-hidden="true" className="opacity-50">
-              ·
-            </span>
-            <Link
               className="hover:text-foreground hover:underline underline-offset-4 transition-colors font-mono text-xs"
-              href="/en/cv/ats"
+              href="/en/cv"
             >
               CV
             </Link>{" "}

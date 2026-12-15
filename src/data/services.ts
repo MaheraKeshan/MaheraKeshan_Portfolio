@@ -10,25 +10,25 @@ export const services: Service[] = [
   {
     title: "Full-Stack Web Development",
     description:
-      "Building fast, SEO-friendly, and highly interactive web applications using Next.js and modern frameworks.",
+      "Building responsive, scalable web applications with React, Next.js, Node.js and clean RESTful APIs — from database to polished UI.",
     icon: "globe",
   },
   {
-    title: "Mobile App Development",
+    title: "AI & NLP Integration",
     description:
-      "Building cross-platform mobile applications using React Native and Expo for iOS and Android.",
-    icon: "smartphone",
-  },
-  {
-    title: "Bot Automation & AI",
-    description:
-      "Developing intelligent Discord bots, workflows, and automated systems to scale communities and save time.",
+      "Adding AI-powered features to products: intent detection, confidence scoring, LangChain workflows and Hugging Face API integrations.",
     icon: "bot",
   },
   {
-    title: "SaaS & Desktop Apps",
+    title: "Backend & API Development",
     description:
-      "Architecting scalable backend systems and cross-platform desktop applications for robust enterprise needs.",
+      "Engineering secure server-side systems with Express.js and ASP.NET MVC — role-based access control, rate limiting and reliable data flows.",
     icon: "monitor-smartphone",
+  },
+  {
+    title: "Databases & Automated Testing",
+    description:
+      "Modelling data in SQL and NoSQL stores (MongoDB, MySQL, SQLite, Redis) and keeping it trustworthy with automated test suites and CI.",
+    icon: "smartphone",
   },
 ];

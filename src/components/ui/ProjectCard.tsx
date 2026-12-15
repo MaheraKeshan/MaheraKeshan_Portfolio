@@ -1,4 +1,3 @@
-import Link from "next/link";
 import type { Project, ProjectIcon } from "@/data/projects";
 
 const ICONS: Record<ProjectIcon, React.ReactNode> = {
@@ -37,10 +36,12 @@ export default function ProjectCard({
 }) {
   return (
     <div className="project-showcase-item">
-      <Link
+      <a
         aria-label={p.title}
         className="fcard"
-        href={`/en/projects/${p.slug}`}
+        href={p.repo}
+        target="_blank"
+        rel="noreferrer"
         style={{
           "--fcard-sky-a": p.theme.skyA,
           "--fcard-sky-b": p.theme.skyB,
@@ -134,7 +135,7 @@ export default function ProjectCard({
             </div>
           </div>
         </div>
-      </Link>
+      </a>
     </div>
   );
 }

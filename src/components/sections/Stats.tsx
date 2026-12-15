@@ -2,9 +2,9 @@ import CountUp from "@/components/ui/CountUp";
 import { site } from "@/data/site";
 
 const STATS = {
-  projects: 8,
-  certificates: 20,
-  badges: 5,
+  projects: 14,
+  technologies: 25,
+  algorithms: 9,
   years: new Date().getFullYear() - site.careerStart,
 };
 
@@ -55,10 +55,10 @@ export default function Stats() {
               <span className="text-primary">+</span>
             </span>
             <span className="text-sm text-muted group-hover:text-foreground transition-colors duration-500">
-              Projects
+              Projects Built
             </span>
             <span className="text-xs leading-relaxed text-muted-soft">
-              Most built with TypeScript
+              From e-commerce to AI chatbots
             </span>{" "}
           </div>{" "}
           <div
@@ -89,14 +89,14 @@ export default function Stats() {
               </svg>
             </span>
             <span className="text-3xl min-[400px]:text-4xl md:text-5xl font-bold text-foreground tabular-nums tracking-tight">
-              <CountUp to={STATS.certificates} />
+              <CountUp to={STATS.technologies} />
               <span className="text-primary">+</span>
             </span>
             <span className="text-sm text-muted group-hover:text-foreground transition-colors duration-500">
-              Certificates
+              Technologies
             </span>
             <span className="text-xs leading-relaxed text-muted-soft">
-              Top issuer: Anthropic Academy
+              JS/TS, Python, C#, React, Node & more
             </span>{" "}
           </div>{" "}
           <div
@@ -126,14 +126,14 @@ export default function Stats() {
               </svg>
             </span>
             <span className="text-3xl min-[400px]:text-4xl md:text-5xl font-bold text-foreground tabular-nums tracking-tight">
-              <CountUp to={STATS.badges} />
+              <CountUp to={STATS.algorithms} />
               <span className="text-primary">+</span>
             </span>
             <span className="text-sm text-muted group-hover:text-foreground transition-colors duration-500">
-              Badges
+              NLP Algorithms
             </span>
             <span className="text-xs leading-relaxed text-muted-soft">
-              Including Google
+              Powering my AI chatbots
             </span>{" "}
           </div>{" "}
           <div
@@ -169,10 +169,10 @@ export default function Stats() {
               <span className="text-primary">+</span>
             </span>
             <span className="text-sm text-muted group-hover:text-foreground transition-colors duration-500">
-              Years Experience
+              Years Coding
             </span>
             <span className="text-xs leading-relaxed text-muted-soft">
-              Shipping since 2020
+              Coding since 2023
             </span>{" "}
           </div>{" "}
         </div>{" "}

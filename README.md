@@ -1,7 +1,8 @@
-# Abdalla Ahmed – Portfolio (Next.js)
+# Mahera Keshan – Portfolio (Next.js)
 
-Next.js 15 (App Router) + React 19 + TypeScript. Rebuilt from a saved copy of the live site,
-using the site's original stylesheet so the design is identical.
+Personal portfolio of **Mahera Keshan** — Software Engineering Graduate / Full-Stack Developer (Colombo, Sri Lanka).
+
+Next.js 16 (App Router) + React 19 + TypeScript.
 
 ## Run
 ```bash
@@ -18,30 +19,32 @@ src/
     layout.tsx            fonts + global CSS, SEO metadata, no-flash theme script
     page.tsx              "/" -> redirect to /en
     en/page.tsx           the homepage: composes all sections
+    en/cv/page.tsx        printable CV page
   components/
-    sections/             Header, Hero, Projects, AiModels, About, Stats, Services,
-                          Skills, Github, Certifications, Testimonials, Footer
-    ui/                   ProjectCard, ServiceRow, CountUp, AvailabilityBadge,
-                          IntroVideoButton, CookieBanner, WhatsAppButton
+    sections/             Header, Hero, Projects, About, Stats, Services,
+                          Skills, Github, Education, Footer
+    ui/                   ProjectCard, ServiceRow, CountUp, AvailabilityBadge
   data/
-    site.ts               name, links, API URLs   <- edit your details here
-    projects.ts           the 6 project cards     <- add/edit projects here
+    site.ts               name, links, contact info   <- edit your details here
+    projects.ts           the 6 project cards (each links to its GitHub repo)
     services.ts           the 4 services
   styles/
     globals.css           the site's compiled Tailwind + component CSS
     fonts.css             @font-face (files in /public/fonts)
-public/                   logos, fonts, bundled GitHub snapshot (data/)
+public/
+  data/github-contributions.json   bundled GitHub snapshot (offline fallback)
+  images/                hero illustration
+  logos/projects/        project card logos (SVG)
 ```
 
 ## What is live / interactive
-Menu + theme toggle (saved in localStorage), availability badge (status API), GitHub contribution
-graph with year switch (public API, falls back to a bundled snapshot), stats count-up, skill folders,
-testimonial deck (keyboard accessible), intro-video modal, cookie banner (saved choice).
+Menu + theme toggle (saved in localStorage), GitHub contribution graph with year
+switch (public API, falls back to a bundled snapshot), stats count-up, skill
+folders, project cards linking to GitHub repos.
 
-## Known gaps
-- Only the home page (/en) exists. Links such as /en/projects, /en/cv, /en/blog have no page yet (404).
-- AI Models, Certificates (carousel + filters) and Footer terminal input are static markup.
-- Language switcher buttons are visual only (English content only).
-- Styling is the original compiled CSS; Tailwind is not configured, so new utility classes won't exist
+## Notes
+- Only /en and /en/cv exist. Language switcher buttons are visual only (English content only).
+- Styling is compiled CSS; Tailwind is not configured, so new utility classes won't exist
   unless you add Tailwind or write CSS.
-- `/api/track` analytics from the original site is not included.
+- Hero image is a generated illustration (`public/images/hero-illustration.png`) —
+  swap in a real photo by replacing that file.

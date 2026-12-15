@@ -2,6 +2,211 @@
 
 import { useState } from "react";
 
+const DEVICON = "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/";
+const SIMPLE = "https://cdn.simpleicons.org/";
+
+type Pill = { name: string; icon: string; invert?: boolean };
+
+interface Folder {
+  key: string;
+  title: string;
+  desc: string;
+  count: string;
+  accent: string;
+  tabIcon: React.ReactNode;
+  peeks: Pill[];
+  pills: Pill[];
+}
+
+const MONITOR_ICON = (
+  <svg
+    xmlns="http://www.w3.org/2000/svg"
+    width="17"
+    height="17"
+    viewBox="0 0 24 24"
+    fill="none"
+    stroke="currentColor"
+    strokeWidth="2"
+    strokeLinecap="round"
+    strokeLinejoin="round"
+    className="lucide lucide-monitor"
+    aria-hidden="true"
+  >
+    {" "}
+    <rect width="20" height="14" x="2" y="3" rx="2"></rect>{" "}
+    <line x1="8" x2="16" y1="21" y2="21"></line>{" "}
+    <line x1="12" x2="12" y1="17" y2="21"></line>
+  </svg>
+);
+
+const SERVER_ICON = (
+  <svg
+    xmlns="http://www.w3.org/2000/svg"
+    width="17"
+    height="17"
+    viewBox="0 0 24 24"
+    fill="none"
+    stroke="currentColor"
+    strokeWidth="2"
+    strokeLinecap="round"
+    strokeLinejoin="round"
+    className="lucide lucide-server"
+    aria-hidden="true"
+  >
+    {" "}
+    <rect width="20" height="8" x="2" y="2" rx="2" ry="2"></rect>{" "}
+    <rect width="20" height="8" x="2" y="14" rx="2" ry="2"></rect>{" "}
+    <line x1="6" x2="6.01" y1="6" y2="6"></line>{" "}
+    <line x1="6" x2="6.01" y1="18" y2="18"></line>
+  </svg>
+);
+
+const WRENCH_ICON = (
+  <svg
+    xmlns="http://www.w3.org/2000/svg"
+    width="17"
+    height="17"
+    viewBox="0 0 24 24"
+    fill="none"
+    stroke="currentColor"
+    strokeWidth="2"
+    strokeLinecap="round"
+    strokeLinejoin="round"
+    className="lucide lucide-wrench"
+    aria-hidden="true"
+  >
+    {" "}
+    <path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"></path>
+  </svg>
+);
+
+const folders: Folder[] = [
+  {
+    key: "frontend",
+    title: "Frontend",
+    desc: "Interfaces in React & Next.js, styled with modern CSS.",
+    count: "01 · 07 items",
+    accent: "var(--primary)",
+    tabIcon: MONITOR_ICON,
+    peeks: [
+      { name: "React", icon: `${DEVICON}react/react-original.svg` },
+      {
+        name: "Next.js",
+        icon: `${DEVICON}nextjs/nextjs-original.svg`,
+        invert: true,
+      },
+      { name: "Tailwind CSS", icon: `${DEVICON}tailwindcss/tailwindcss-original.svg` },
+      { name: "HTML", icon: `${DEVICON}html5/html5-original.svg` },
+      { name: "CSS", icon: `${DEVICON}css3/css3-original.svg` },
+      { name: "TypeScript", icon: `${DEVICON}typescript/typescript-original.svg` },
+    ],
+    pills: [
+      { name: "JavaScript", icon: `${DEVICON}javascript/javascript-original.svg` },
+      { name: "TypeScript", icon: `${DEVICON}typescript/typescript-original.svg` },
+      { name: "React", icon: `${DEVICON}react/react-original.svg` },
+      {
+        name: "Next.js",
+        icon: `${DEVICON}nextjs/nextjs-original.svg`,
+        invert: true,
+      },
+      { name: "HTML", icon: `${DEVICON}html5/html5-original.svg` },
+      { name: "CSS", icon: `${DEVICON}css3/css3-original.svg` },
+      { name: "Tailwind CSS", icon: `${DEVICON}tailwindcss/tailwindcss-original.svg` },
+    ],
+  },
+  {
+    key: "backend",
+    title: "Backend",
+    desc: "RESTful APIs, server-side frameworks and data stores.",
+    count: "02 · 08 items",
+    accent: "var(--secondary)",
+    tabIcon: SERVER_ICON,
+    peeks: [
+      { name: "Node.js", icon: `${DEVICON}nodejs/nodejs-original.svg` },
+      {
+        name: "Express",
+        icon: `${DEVICON}express/express-original.svg`,
+        invert: true,
+      },
+      { name: "ASP.NET", icon: `${DEVICON}dotnetcore/dotnetcore-original.svg` },
+      { name: "MongoDB", icon: `${DEVICON}mongodb/mongodb-original.svg` },
+      { name: "MySQL", icon: `${DEVICON}mysql/mysql-original.svg` },
+      { name: "Redis", icon: `${DEVICON}redis/redis-original.svg` },
+    ],
+    pills: [
+      { name: "Node.js", icon: `${DEVICON}nodejs/nodejs-original.svg` },
+      {
+        name: "Express.js",
+        icon: `${DEVICON}express/express-original.svg`,
+        invert: true,
+      },
+      { name: "ASP.NET MVC", icon: `${DEVICON}dotnetcore/dotnetcore-original.svg` },
+      { name: "MongoDB", icon: `${DEVICON}mongodb/mongodb-original.svg` },
+      { name: "MySQL", icon: `${DEVICON}mysql/mysql-original.svg` },
+      { name: "SQLite", icon: `${DEVICON}sqlite/sqlite-original.svg` },
+      { name: "Redis", icon: `${DEVICON}redis/redis-original.svg` },
+      { name: "Mongoose", icon: `${SIMPLE}mongoose`, invert: true },
+    ],
+  },
+  {
+    key: "tools",
+    title: "AI & Tools",
+    desc: "AI/NLP tooling plus the everyday workflow toolkit.",
+    count: "03 · 08 items",
+    accent: "var(--warning)",
+    tabIcon: WRENCH_ICON,
+    peeks: [
+      { name: "LangChain", icon: `${SIMPLE}langchain`, invert: true },
+      { name: "Hugging Face", icon: `${SIMPLE}huggingface` },
+      { name: "Git", icon: `${DEVICON}git/git-original.svg` },
+      { name: "Docker", icon: `${DEVICON}docker/docker-original.svg` },
+      { name: "Postman", icon: `${DEVICON}postman/postman-original.svg` },
+      { name: "Figma", icon: `${DEVICON}figma/figma-original.svg` },
+    ],
+    pills: [
+      { name: "LangChain", icon: `${SIMPLE}langchain`, invert: true },
+      { name: "Hugging Face", icon: `${SIMPLE}huggingface` },
+      { name: "Socket.io", icon: `${DEVICON}socketio/socketio-original.svg` },
+      { name: "Git", icon: `${DEVICON}git/git-original.svg` },
+      { name: "Docker", icon: `${DEVICON}docker/docker-original.svg` },
+      { name: "Postman", icon: `${DEVICON}postman/postman-original.svg` },
+      { name: "Figma", icon: `${DEVICON}figma/figma-original.svg` },
+      { name: "Vitest", icon: `${DEVICON}vitest/vitest-original.svg` },
+    ],
+  },
+];
+
+const PEEK_LAYOUT = [
+  { start: "15%", bottom: "80%", rot: "-15deg", scale: "0.92", idx: "0", z: "1" },
+  { start: "28%", bottom: "85%", rot: "-9deg", scale: "0.97", idx: "1", z: "2" },
+  { start: "41%", bottom: "87%", rot: "-3deg", scale: "1.02", idx: "2", z: "3" },
+  { start: "54%", bottom: "84%", rot: "4deg", scale: "1.04", idx: "3", z: "4" },
+  { start: "69%", bottom: "71%", rot: "10deg", scale: "0.98", idx: "4", z: "3" },
+  { start: "83%", bottom: "58%", rot: "16deg", scale: "0.93", idx: "5", z: "2" },
+];
+
+const PILL_LAYOUT = [
+  { rot: "-2.7deg", arch: "4.5px", idx: "6" },
+  { rot: "1.5deg", arch: "0px", idx: "7" },
+  { rot: "5.7deg", arch: "4.5px", idx: "8" },
+  { rot: "-5.6deg", arch: "4.5px", idx: "3" },
+  { rot: "-1.4deg", arch: "0px", idx: "4" },
+  { rot: "2.8deg", arch: "4.5px", idx: "5" },
+  { rot: "-4.2deg", arch: "4.5px", idx: "0" },
+  { rot: "0deg", arch: "0px", idx: "1" },
+  { rot: "4.2deg", arch: "4.5px", idx: "2" },
+];
+
+function rowsOf(pills: Pill[]): Pill[][] {
+  const rows: Pill[][] = [];
+  for (let i = 0; i < pills.length; i += 3) rows.push(pills.slice(i, i + 3));
+  return rows;
+}
+
+function logoClass(base: string, invert?: boolean) {
+  return `${base}${invert ? " stack-item-logo--dark-invert" : ""}`;
+}
+
 export default function Skills() {
   // Which folder is fanned out (null = all closed). The middle slot keeps its raised offset on desktop.
   const [open, setOpen] = useState<number | null>(0);
@@ -27,1385 +232,162 @@ export default function Skills() {
               behind my builds.{" "}
             </p>{" "}
           </div>{" "}
-        </div>{" "}
+        </div>
         <div className="sfolder-stage">
-          {" "}
-          <div
-            className={slotClass(0)}
-            style={{ "--folder-accent": "var(--primary)" }}
-          >
-            {" "}
-            <div className="sfolder-unit">
+          {folders.map((f, i) => (
+            <div
+              key={f.key}
+              className={slotClass(i)}
+              style={{ "--folder-accent": f.accent } as React.CSSProperties}
+            >
               {" "}
-              <div className="sfolder-box">
+              <div className="sfolder-unit">
                 {" "}
-                <div className="sfolder-aura" aria-hidden="true"></div>{" "}
-                <div className="sfolder-peek" aria-hidden="true">
+                <div className="sfolder-box">
                   {" "}
-                  <span
-                    className="sfolder-peek-tile"
-                    style={{
-                      "--peek-start": "15%",
-                      "--peek-bottom": "80%",
-                      "--peek-rot": "-15deg",
-                      "--peek-scale": "0.92",
-                      "--peek-idx": "0",
-                      zIndex: "1",
-                    }}
-                  >
-                    <img
-                      alt=""
-                      aria-hidden="true"
-                      loading="lazy"
-                      width="26"
-                      height="26"
-                      decoding="async"
-                      data-nimg="1"
-                      className="stack-item-logo sfolder-peek-logo"
-                      style={{ color: "transparent" }}
-                      src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/react/react-original-wordmark.svg"
-                    />
-                  </span>
-                  <span
-                    className="sfolder-peek-tile"
-                    style={{
-                      "--peek-start": "28%",
-                      "--peek-bottom": "85%",
-                      "--peek-rot": "-9deg",
-                      "--peek-scale": "0.97",
-                      "--peek-idx": "1",
-                      zIndex: "2",
-                    }}
-                  >
-                    <img
-                      alt=""
-                      aria-hidden="true"
-                      loading="lazy"
-                      width="26"
-                      height="26"
-                      decoding="async"
-                      data-nimg="1"
-                      className="stack-item-logo sfolder-peek-logo stack-item-logo--dark-invert"
-                      style={{ color: "transparent" }}
-                      src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/expo/expo-original.svg"
-                    />
-                  </span>
-                  <span
-                    className="sfolder-peek-tile"
-                    style={{
-                      "--peek-start": "41%",
-                      "--peek-bottom": "87%",
-                      "--peek-rot": "-3deg",
-                      "--peek-scale": "1.02",
-                      "--peek-idx": "2",
-                      zIndex: "3",
-                    }}
-                  >
-                    <img
-                      alt=""
-                      aria-hidden="true"
-                      loading="lazy"
-                      width="26"
-                      height="26"
-                      decoding="async"
-                      data-nimg="1"
-                      className="stack-item-logo sfolder-peek-logo"
-                      style={{ color: "transparent" }}
-                      src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/bootstrap/bootstrap-original.svg"
-                    />
-                  </span>
-                  <span
-                    className="sfolder-peek-tile"
-                    style={{
-                      "--peek-start": "54%",
-                      "--peek-bottom": "84%",
-                      "--peek-rot": "4deg",
-                      "--peek-scale": "1.04",
-                      "--peek-idx": "3",
-                      zIndex: "4",
-                    }}
-                  >
-                    <img
-                      alt=""
-                      aria-hidden="true"
-                      loading="lazy"
-                      width="26"
-                      height="26"
-                      decoding="async"
-                      data-nimg="1"
-                      className="stack-item-logo sfolder-peek-logo"
-                      style={{ color: "transparent" }}
-                      src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/html5/html5-original.svg"
-                    />
-                  </span>
-                  <span
-                    className="sfolder-peek-tile"
-                    style={{
-                      "--peek-start": "69%",
-                      "--peek-bottom": "71%",
-                      "--peek-rot": "10deg",
-                      "--peek-scale": "0.98",
-                      "--peek-idx": "4",
-                      zIndex: "3",
-                    }}
-                  >
-                    <img
-                      alt=""
-                      aria-hidden="true"
-                      loading="lazy"
-                      width="26"
-                      height="26"
-                      decoding="async"
-                      data-nimg="1"
-                      className="stack-item-logo sfolder-peek-logo"
-                      style={{ color: "transparent" }}
-                      src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/css3/css3-original.svg"
-                    />
-                  </span>
-                  <span
-                    className="sfolder-peek-tile"
-                    style={{
-                      "--peek-start": "83%",
-                      "--peek-bottom": "58%",
-                      "--peek-rot": "16deg",
-                      "--peek-scale": "0.93",
-                      "--peek-idx": "5",
-                      zIndex: "2",
-                    }}
-                  >
-                    <img
-                      alt=""
-                      aria-hidden="true"
-                      loading="lazy"
-                      width="26"
-                      height="26"
-                      decoding="async"
-                      data-nimg="1"
-                      className="stack-item-logo sfolder-peek-logo"
-                      style={{ color: "transparent" }}
-                      src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/javascript/javascript-original.svg"
-                    />
-                  </span>{" "}
-                </div>{" "}
-                <div
-                  id="_R_tlf6ivb_-frontend"
-                  className="sfolder-cloud"
-                  aria-hidden="false"
-                  role="region"
-                  aria-label="Frontend"
-                >
-                  {" "}
-                  <div className="sfolder-cloud-row">
+                  <div className="sfolder-aura" aria-hidden="true"></div>{" "}
+                  <div className="sfolder-peek" aria-hidden="true">
                     {" "}
-                    <span
-                      className="sfolder-pill"
-                      title="Zustand"
-                      style={{
-                        "--pill-rot": "-2.7deg",
-                        "--pill-arch": "4.5px",
-                        "--pill-idx": "6",
-                      }}
-                    >
-                      <img
-                        alt=""
-                        aria-hidden="true"
-                        loading="lazy"
-                        width="18"
-                        height="18"
-                        decoding="async"
-                        data-nimg="1"
-                        className="stack-item-logo sfolder-pill-logo"
-                        style={{ color: "transparent" }}
-                        src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/zustand/zustand-original.svg"
-                      />
-                      <span className="sfolder-pill-name">Zustand</span>
-                    </span>
-                    <span
-                      className="sfolder-pill"
-                      title="Electron Forge"
-                      style={{
-                        "--pill-rot": "1.5deg",
-                        "--pill-arch": "0px",
-                        "--pill-idx": "7",
-                      }}
-                    >
-                      <img
-                        alt=""
-                        aria-hidden="true"
-                        loading="lazy"
-                        width="18"
-                        height="18"
-                        decoding="async"
-                        data-nimg="1"
-                        className="stack-item-logo sfolder-pill-logo stack-item-logo--dark-invert"
-                        style={{ color: "transparent" }}
-                        src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/electron/electron-original.svg"
-                      />
-                      <span className="sfolder-pill-name">Electron Forge</span>
-                    </span>
-                    <span
-                      className="sfolder-pill"
-                      title="Figma"
-                      style={{
-                        "--pill-rot": "5.7deg",
-                        "--pill-arch": "4.5px",
-                        "--pill-idx": "8",
-                      }}
-                    >
-                      <img
-                        alt=""
-                        aria-hidden="true"
-                        loading="lazy"
-                        width="18"
-                        height="18"
-                        decoding="async"
-                        data-nimg="1"
-                        className="stack-item-logo sfolder-pill-logo"
-                        style={{ color: "transparent" }}
-                        src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/figma/figma-original.svg"
-                      />
-                      <span className="sfolder-pill-name">Figma</span>
-                    </span>{" "}
-                  </div>{" "}
-                  <div className="sfolder-cloud-row">
-                    {" "}
-                    <span
-                      className="sfolder-pill"
-                      title="HTML"
-                      style={{
-                        "--pill-rot": "-5.6deg",
-                        "--pill-arch": "4.5px",
-                        "--pill-idx": "3",
-                      }}
-                    >
-                      <img
-                        alt=""
-                        aria-hidden="true"
-                        loading="lazy"
-                        width="18"
-                        height="18"
-                        decoding="async"
-                        data-nimg="1"
-                        className="stack-item-logo sfolder-pill-logo"
-                        style={{ color: "transparent" }}
-                        src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/html5/html5-original.svg"
-                      />
-                      <span className="sfolder-pill-name">HTML</span>
-                    </span>
-                    <span
-                      className="sfolder-pill"
-                      title="CSS"
-                      style={{
-                        "--pill-rot": "-1.4deg",
-                        "--pill-arch": "0px",
-                        "--pill-idx": "4",
-                      }}
-                    >
-                      <img
-                        alt=""
-                        aria-hidden="true"
-                        loading="lazy"
-                        width="18"
-                        height="18"
-                        decoding="async"
-                        data-nimg="1"
-                        className="stack-item-logo sfolder-pill-logo"
-                        style={{ color: "transparent" }}
-                        src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/css3/css3-original.svg"
-                      />
-                      <span className="sfolder-pill-name">CSS</span>
-                    </span>
-                    <span
-                      className="sfolder-pill"
-                      title="EJS"
-                      style={{
-                        "--pill-rot": "2.8deg",
-                        "--pill-arch": "4.5px",
-                        "--pill-idx": "5",
-                      }}
-                    >
-                      <img
-                        alt=""
-                        aria-hidden="true"
-                        loading="lazy"
-                        width="18"
-                        height="18"
-                        decoding="async"
-                        data-nimg="1"
-                        className="stack-item-logo sfolder-pill-logo"
-                        style={{ color: "transparent" }}
-                        src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/javascript/javascript-original.svg"
-                      />
-                      <span className="sfolder-pill-name">EJS</span>
-                    </span>{" "}
-                  </div>{" "}
-                  <div className="sfolder-cloud-row">
-                    {" "}
-                    <span
-                      className="sfolder-pill"
-                      title="React Native"
-                      style={{
-                        "--pill-rot": "-4.2deg",
-                        "--pill-arch": "4.5px",
-                        "--pill-idx": "0",
-                      }}
-                    >
-                      <img
-                        alt=""
-                        aria-hidden="true"
-                        loading="lazy"
-                        width="18"
-                        height="18"
-                        decoding="async"
-                        data-nimg="1"
-                        className="stack-item-logo sfolder-pill-logo"
-                        style={{ color: "transparent" }}
-                        src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/react/react-original-wordmark.svg"
-                      />
-                      <span className="sfolder-pill-name">React Native</span>
-                    </span>
-                    <span
-                      className="sfolder-pill"
-                      title="Expo JS"
-                      style={{
-                        "--pill-rot": "0deg",
-                        "--pill-arch": "0px",
-                        "--pill-idx": "1",
-                      }}
-                    >
-                      <img
-                        alt=""
-                        aria-hidden="true"
-                        loading="lazy"
-                        width="18"
-                        height="18"
-                        decoding="async"
-                        data-nimg="1"
-                        className="stack-item-logo sfolder-pill-logo stack-item-logo--dark-invert"
-                        style={{ color: "transparent" }}
-                        src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/expo/expo-original.svg"
-                      />
-                      <span className="sfolder-pill-name">Expo JS</span>
-                    </span>
-                    <span
-                      className="sfolder-pill"
-                      title="Bootstrap"
-                      style={{
-                        "--pill-rot": "4.2deg",
-                        "--pill-arch": "4.5px",
-                        "--pill-idx": "2",
-                      }}
-                    >
-                      <img
-                        alt=""
-                        aria-hidden="true"
-                        loading="lazy"
-                        width="18"
-                        height="18"
-                        decoding="async"
-                        data-nimg="1"
-                        className="stack-item-logo sfolder-pill-logo"
-                        style={{ color: "transparent" }}
-                        src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/bootstrap/bootstrap-original.svg"
-                      />
-                      <span className="sfolder-pill-name">Bootstrap</span>
-                    </span>{" "}
-                  </div>{" "}
-                </div>{" "}
-                <button
-                  type="button"
-                  className="sfolder-pocket"
-                  aria-expanded={open === 0}
-                  onClick={() => setOpen(open === 0 ? null : 0)}
-                  aria-controls="_R_tlf6ivb_-frontend"
-                >
-                  {" "}
-                  <svg
-                    className="sfolder-svg"
-                    viewBox="0 0 340 184"
-                    fill="none"
-                    aria-hidden="true"
-                  >
-                    {" "}
-                    <path
-                      className="sfolder-svg-shape"
-                      d="M 1 22 A 21 21 0 0 1 22 1 L 176 1 C 226 1 226 57 276 57 L 318 57 A 21 21 0 0 1 339 78 L 339 162 A 21 21 0 0 1 318 183 L 22 183 A 21 21 0 0 1 1 162 Z"
-                    ></path>
-                  </svg>
-                  <span className="sfolder-content">
-                    <span className="sfolder-tab">
-                      <span className="sfolder-tab-icon" aria-hidden="true">
-                        <svg
-                          xmlns="http://www.w3.org/2000/svg"
-                          width="17"
-                          height="17"
-                          viewBox="0 0 24 24"
-                          fill="none"
-                          stroke="currentColor"
-                          strokeWidth="2"
-                          strokeLinecap="round"
-                          strokeLinejoin="round"
-                          className="lucide lucide-monitor"
+                    {f.peeks.map((p, j) => (
+                      <span
+                        key={p.name}
+                        className="sfolder-peek-tile"
+                        style={
+                          {
+                            "--peek-start": PEEK_LAYOUT[j].start,
+                            "--peek-bottom": PEEK_LAYOUT[j].bottom,
+                            "--peek-rot": PEEK_LAYOUT[j].rot,
+                            "--peek-scale": PEEK_LAYOUT[j].scale,
+                            "--peek-idx": PEEK_LAYOUT[j].idx,
+                            zIndex: PEEK_LAYOUT[j].z,
+                          } as React.CSSProperties
+                        }
+                      >
+                        <img
+                          alt=""
                           aria-hidden="true"
-                        >
-                          {" "}
-                          <rect
-                            width="20"
-                            height="14"
-                            x="2"
-                            y="3"
-                            rx="2"
-                          ></rect>{" "}
-                          <line x1="8" x2="16" y1="21" y2="21"></line>{" "}
-                          <line x1="12" x2="12" y1="17" y2="21"></line>
-                        </svg>
+                          loading="lazy"
+                          width="26"
+                          height="26"
+                          decoding="async"
+                          data-nimg="1"
+                          className={logoClass(
+                            "stack-item-logo sfolder-peek-logo",
+                            p.invert,
+                          )}
+                          style={{ color: "transparent" }}
+                          src={p.icon}
+                        />
                       </span>
-                      <span className="sfolder-tab-title">Frontend</span>
-                    </span>
-                    <span className="sfolder-body">
-                      <span className="sfolder-desc">
-                        Interfaces, cross-platform mobile apps, desktop shells &
-                        design.
+                    ))}{" "}
+                  </div>{" "}
+                  <div
+                    id={`skills-${f.key}`}
+                    className="sfolder-cloud"
+                    aria-hidden={open !== i}
+                    role="region"
+                    aria-label={f.title}
+                  >
+                    {" "}
+                    {rowsOf(f.pills).map((row, r) => (
+                      <div key={r} className="sfolder-cloud-row">
+                        {" "}
+                        {row.map((p, c) => {
+                          const L = PILL_LAYOUT[r * 3 + c];
+                          return (
+                            <span
+                              key={p.name}
+                              className="sfolder-pill"
+                              title={p.name}
+                              style={
+                                {
+                                  "--pill-rot": L.rot,
+                                  "--pill-arch": L.arch,
+                                  "--pill-idx": L.idx,
+                                } as React.CSSProperties
+                              }
+                            >
+                              <img
+                                alt=""
+                                aria-hidden="true"
+                                loading="lazy"
+                                width="18"
+                                height="18"
+                                decoding="async"
+                                data-nimg="1"
+                                className={logoClass(
+                                  "stack-item-logo sfolder-pill-logo",
+                                  p.invert,
+                                )}
+                                style={{ color: "transparent" }}
+                                src={p.icon}
+                              />
+                              <span className="sfolder-pill-name">{p.name}</span>
+                            </span>
+                          );
+                        })}{" "}
+                      </div>
+                    ))}{" "}
+                  </div>{" "}
+                  <button
+                    type="button"
+                    className="sfolder-pocket"
+                    aria-expanded={open === i}
+                    onClick={() => setOpen(open === i ? null : i)}
+                    aria-controls={`skills-${f.key}`}
+                  >
+                    {" "}
+                    <svg
+                      className="sfolder-svg"
+                      viewBox="0 0 340 184"
+                      fill="none"
+                      aria-hidden="true"
+                    >
+                      {" "}
+                      <path
+                        className="sfolder-svg-shape"
+                        d="M 1 22 A 21 21 0 0 1 22 1 L 176 1 C 226 1 226 57 276 57 L 318 57 A 21 21 0 0 1 339 78 L 339 162 A 21 21 0 0 1 318 183 L 22 183 A 21 21 0 0 1 1 162 Z"
+                      ></path>
+                    </svg>
+                    <span className="sfolder-content">
+                      <span className="sfolder-tab">
+                        <span className="sfolder-tab-icon" aria-hidden="true">
+                          {f.tabIcon}
+                        </span>
+                        <span className="sfolder-tab-title">{f.title}</span>
                       </span>
-                      <span className="sfolder-meta">
-                        <span className="sfolder-count">01 · 09 items</span>
-                        <span className="sfolder-action">
-                          <span>Close</span>
-                          <svg
-                            xmlns="http://www.w3.org/2000/svg"
-                            width="14"
-                            height="14"
-                            viewBox="0 0 24 24"
-                            fill="none"
-                            stroke="currentColor"
-                            strokeWidth="2"
-                            strokeLinecap="round"
-                            strokeLinejoin="round"
-                            className="lucide lucide-plus sfolder-action-icon"
-                            aria-hidden="true"
-                          >
-                            {" "}
-                            <path d="M5 12h14"></path>{" "}
-                            <path d="M12 5v14"></path>
-                          </svg>
+                      <span className="sfolder-body">
+                        <span className="sfolder-desc">{f.desc}</span>
+                        <span className="sfolder-meta">
+                          <span className="sfolder-count">{f.count}</span>
+                          <span className="sfolder-action">
+                            <span>{open === i ? "Close" : "Open"}</span>
+                            <svg
+                              xmlns="http://www.w3.org/2000/svg"
+                              width="14"
+                              height="14"
+                              viewBox="0 0 24 24"
+                              fill="none"
+                              stroke="currentColor"
+                              strokeWidth="2"
+                              strokeLinecap="round"
+                              strokeLinejoin="round"
+                              className="lucide lucide-plus sfolder-action-icon"
+                              aria-hidden="true"
+                            >
+                              {" "}
+                              <path d="M5 12h14"></path>{" "}
+                              <path d="M12 5v14"></path>
+                            </svg>
+                          </span>
                         </span>
                       </span>
-                    </span>
-                  </span>{" "}
-                </button>{" "}
+                    </span>{" "}
+                  </button>{" "}
+                </div>{" "}
               </div>{" "}
-            </div>{" "}
-          </div>{" "}
-          <div
-            className={slotClass(1)}
-            style={{ "--folder-accent": "var(--secondary)" }}
-          >
-            {" "}
-            <div className="sfolder-unit">
-              {" "}
-              <div className="sfolder-box">
-                {" "}
-                <div className="sfolder-aura" aria-hidden="true"></div>{" "}
-                <div className="sfolder-peek" aria-hidden="true">
-                  {" "}
-                  <span
-                    className="sfolder-peek-tile"
-                    style={{
-                      "--peek-start": "15%",
-                      "--peek-bottom": "80%",
-                      "--peek-rot": "-15deg",
-                      "--peek-scale": "0.92",
-                      "--peek-idx": "0",
-                      zIndex: "1",
-                    }}
-                  >
-                    <img
-                      alt=""
-                      aria-hidden="true"
-                      loading="lazy"
-                      width="26"
-                      height="26"
-                      decoding="async"
-                      data-nimg="1"
-                      className="stack-item-logo sfolder-peek-logo"
-                      style={{ color: "transparent" }}
-                      src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/nodejs/nodejs-original.svg"
-                    />
-                  </span>
-                  <span
-                    className="sfolder-peek-tile"
-                    style={{
-                      "--peek-start": "28%",
-                      "--peek-bottom": "85%",
-                      "--peek-rot": "-9deg",
-                      "--peek-scale": "0.97",
-                      "--peek-idx": "1",
-                      zIndex: "2",
-                    }}
-                  >
-                    <img
-                      alt=""
-                      aria-hidden="true"
-                      loading="lazy"
-                      width="26"
-                      height="26"
-                      decoding="async"
-                      data-nimg="1"
-                      className="stack-item-logo sfolder-peek-logo"
-                      style={{ color: "transparent" }}
-                      src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/bun/bun-original.svg"
-                    />
-                  </span>
-                  <span
-                    className="sfolder-peek-tile"
-                    style={{
-                      "--peek-start": "41%",
-                      "--peek-bottom": "87%",
-                      "--peek-rot": "-3deg",
-                      "--peek-scale": "1.02",
-                      "--peek-idx": "2",
-                      zIndex: "3",
-                    }}
-                  >
-                    <img
-                      alt=""
-                      aria-hidden="true"
-                      loading="lazy"
-                      width="26"
-                      height="26"
-                      decoding="async"
-                      data-nimg="1"
-                      className="stack-item-logo sfolder-peek-logo stack-item-logo--dark-invert"
-                      style={{ color: "transparent" }}
-                      src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/express/express-original.svg"
-                    />
-                  </span>
-                  <span
-                    className="sfolder-peek-tile"
-                    style={{
-                      "--peek-start": "54%",
-                      "--peek-bottom": "84%",
-                      "--peek-rot": "4deg",
-                      "--peek-scale": "1.04",
-                      "--peek-idx": "3",
-                      zIndex: "4",
-                    }}
-                  >
-                    <img
-                      alt=""
-                      aria-hidden="true"
-                      loading="lazy"
-                      width="26"
-                      height="26"
-                      decoding="async"
-                      data-nimg="1"
-                      className="stack-item-logo sfolder-peek-logo"
-                      style={{ color: "transparent" }}
-                      src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/mongodb/mongodb-original.svg"
-                    />
-                  </span>
-                  <span
-                    className="sfolder-peek-tile"
-                    style={{
-                      "--peek-start": "69%",
-                      "--peek-bottom": "71%",
-                      "--peek-rot": "10deg",
-                      "--peek-scale": "0.98",
-                      "--peek-idx": "4",
-                      zIndex: "3",
-                    }}
-                  >
-                    <img
-                      alt=""
-                      aria-hidden="true"
-                      loading="lazy"
-                      width="26"
-                      height="26"
-                      decoding="async"
-                      data-nimg="1"
-                      className="stack-item-logo sfolder-peek-logo"
-                      style={{ color: "transparent" }}
-                      src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/javascript/javascript-original.svg"
-                    />
-                  </span>
-                  <span
-                    className="sfolder-peek-tile"
-                    style={{
-                      "--peek-start": "83%",
-                      "--peek-bottom": "58%",
-                      "--peek-rot": "16deg",
-                      "--peek-scale": "0.93",
-                      "--peek-idx": "5",
-                      zIndex: "2",
-                    }}
-                  >
-                    <img
-                      alt=""
-                      aria-hidden="true"
-                      loading="lazy"
-                      width="26"
-                      height="26"
-                      decoding="async"
-                      data-nimg="1"
-                      className="stack-item-logo sfolder-peek-logo"
-                      style={{ color: "transparent" }}
-                      src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/javascript/javascript-original.svg"
-                    />
-                  </span>{" "}
-                </div>{" "}
-                <div
-                  id="_R_tlf6ivb_-backend"
-                  className="sfolder-cloud"
-                  aria-hidden="true"
-                  role="region"
-                  aria-label="Backend"
-                >
-                  {" "}
-                  <div className="sfolder-cloud-row">
-                    {" "}
-                    <span
-                      className="sfolder-pill"
-                      title="TypeScript"
-                      style={{
-                        "--pill-rot": "-2.7deg",
-                        "--pill-arch": "4.5px",
-                        "--pill-idx": "6",
-                      }}
-                    >
-                      <img
-                        alt=""
-                        aria-hidden="true"
-                        loading="lazy"
-                        width="18"
-                        height="18"
-                        decoding="async"
-                        data-nimg="1"
-                        className="stack-item-logo sfolder-pill-logo"
-                        style={{ color: "transparent" }}
-                        src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/typescript/typescript-original.svg"
-                      />
-                      <span className="sfolder-pill-name">TypeScript</span>
-                    </span>
-                    <span
-                      className="sfolder-pill"
-                      title="Discord.js"
-                      style={{
-                        "--pill-rot": "1.5deg",
-                        "--pill-arch": "0px",
-                        "--pill-idx": "7",
-                      }}
-                    >
-                      <img
-                        alt=""
-                        aria-hidden="true"
-                        loading="lazy"
-                        width="18"
-                        height="18"
-                        decoding="async"
-                        data-nimg="1"
-                        className="stack-item-logo sfolder-pill-logo"
-                        style={{ color: "transparent" }}
-                        src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/discordjs/discordjs-original.svg"
-                      />
-                      <span className="sfolder-pill-name">Discord.js</span>
-                    </span>
-                    <span
-                      className="sfolder-pill"
-                      title="Python"
-                      style={{
-                        "--pill-rot": "5.7deg",
-                        "--pill-arch": "4.5px",
-                        "--pill-idx": "8",
-                      }}
-                    >
-                      <img
-                        alt=""
-                        aria-hidden="true"
-                        loading="lazy"
-                        width="18"
-                        height="18"
-                        decoding="async"
-                        data-nimg="1"
-                        className="stack-item-logo sfolder-pill-logo"
-                        style={{ color: "transparent" }}
-                        src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/python/python-original.svg"
-                      />
-                      <span className="sfolder-pill-name">Python</span>
-                    </span>{" "}
-                  </div>{" "}
-                  <div className="sfolder-cloud-row">
-                    {" "}
-                    <span
-                      className="sfolder-pill"
-                      title="MongoDB"
-                      style={{
-                        "--pill-rot": "-5.6deg",
-                        "--pill-arch": "4.5px",
-                        "--pill-idx": "3",
-                      }}
-                    >
-                      <img
-                        alt=""
-                        aria-hidden="true"
-                        loading="lazy"
-                        width="18"
-                        height="18"
-                        decoding="async"
-                        data-nimg="1"
-                        className="stack-item-logo sfolder-pill-logo"
-                        style={{ color: "transparent" }}
-                        src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/mongodb/mongodb-original.svg"
-                      />
-                      <span className="sfolder-pill-name">MongoDB</span>
-                    </span>
-                    <span
-                      className="sfolder-pill"
-                      title="NeDB"
-                      style={{
-                        "--pill-rot": "-1.4deg",
-                        "--pill-arch": "0px",
-                        "--pill-idx": "4",
-                      }}
-                    >
-                      <img
-                        alt=""
-                        aria-hidden="true"
-                        loading="lazy"
-                        width="18"
-                        height="18"
-                        decoding="async"
-                        data-nimg="1"
-                        className="stack-item-logo sfolder-pill-logo"
-                        style={{ color: "transparent" }}
-                        src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/javascript/javascript-original.svg"
-                      />
-                      <span className="sfolder-pill-name">NeDB</span>
-                    </span>
-                    <span
-                      className="sfolder-pill"
-                      title="JavaScript"
-                      style={{
-                        "--pill-rot": "2.8deg",
-                        "--pill-arch": "4.5px",
-                        "--pill-idx": "5",
-                      }}
-                    >
-                      <img
-                        alt=""
-                        aria-hidden="true"
-                        loading="lazy"
-                        width="18"
-                        height="18"
-                        decoding="async"
-                        data-nimg="1"
-                        className="stack-item-logo sfolder-pill-logo"
-                        style={{ color: "transparent" }}
-                        src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/javascript/javascript-original.svg"
-                      />
-                      <span className="sfolder-pill-name">JavaScript</span>
-                    </span>{" "}
-                  </div>{" "}
-                  <div className="sfolder-cloud-row">
-                    {" "}
-                    <span
-                      className="sfolder-pill"
-                      title="Node.js"
-                      style={{
-                        "--pill-rot": "-4.2deg",
-                        "--pill-arch": "4.5px",
-                        "--pill-idx": "0",
-                      }}
-                    >
-                      <img
-                        alt=""
-                        aria-hidden="true"
-                        loading="lazy"
-                        width="18"
-                        height="18"
-                        decoding="async"
-                        data-nimg="1"
-                        className="stack-item-logo sfolder-pill-logo"
-                        style={{ color: "transparent" }}
-                        src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/nodejs/nodejs-original.svg"
-                      />
-                      <span className="sfolder-pill-name">Node.js</span>
-                    </span>
-                    <span
-                      className="sfolder-pill"
-                      title="Bun"
-                      style={{
-                        "--pill-rot": "0deg",
-                        "--pill-arch": "0px",
-                        "--pill-idx": "1",
-                      }}
-                    >
-                      <img
-                        alt=""
-                        aria-hidden="true"
-                        loading="lazy"
-                        width="18"
-                        height="18"
-                        decoding="async"
-                        data-nimg="1"
-                        className="stack-item-logo sfolder-pill-logo"
-                        style={{ color: "transparent" }}
-                        src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/bun/bun-original.svg"
-                      />
-                      <span className="sfolder-pill-name">Bun</span>
-                    </span>
-                    <span
-                      className="sfolder-pill"
-                      title="Express"
-                      style={{
-                        "--pill-rot": "4.2deg",
-                        "--pill-arch": "4.5px",
-                        "--pill-idx": "2",
-                      }}
-                    >
-                      <img
-                        alt=""
-                        aria-hidden="true"
-                        loading="lazy"
-                        width="18"
-                        height="18"
-                        decoding="async"
-                        data-nimg="1"
-                        className="stack-item-logo sfolder-pill-logo stack-item-logo--dark-invert"
-                        style={{ color: "transparent" }}
-                        src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/express/express-original.svg"
-                      />
-                      <span className="sfolder-pill-name">Express</span>
-                    </span>{" "}
-                  </div>{" "}
-                </div>{" "}
-                <button
-                  type="button"
-                  className="sfolder-pocket"
-                  aria-expanded={open === 1}
-                  onClick={() => setOpen(open === 1 ? null : 1)}
-                  aria-controls="_R_tlf6ivb_-backend"
-                >
-                  {" "}
-                  <svg
-                    className="sfolder-svg"
-                    viewBox="0 0 340 184"
-                    fill="none"
-                    aria-hidden="true"
-                  >
-                    {" "}
-                    <path
-                      className="sfolder-svg-shape"
-                      d="M 1 22 A 21 21 0 0 1 22 1 L 176 1 C 226 1 226 57 276 57 L 318 57 A 21 21 0 0 1 339 78 L 339 162 A 21 21 0 0 1 318 183 L 22 183 A 21 21 0 0 1 1 162 Z"
-                    ></path>
-                  </svg>
-                  <span className="sfolder-content">
-                    <span className="sfolder-tab">
-                      <span className="sfolder-tab-icon" aria-hidden="true">
-                        <svg
-                          xmlns="http://www.w3.org/2000/svg"
-                          width="17"
-                          height="17"
-                          viewBox="0 0 24 24"
-                          fill="none"
-                          stroke="currentColor"
-                          strokeWidth="2"
-                          strokeLinecap="round"
-                          strokeLinejoin="round"
-                          className="lucide lucide-server"
-                          aria-hidden="true"
-                        >
-                          {" "}
-                          <rect
-                            width="20"
-                            height="8"
-                            x="2"
-                            y="2"
-                            rx="2"
-                            ry="2"
-                          ></rect>{" "}
-                          <rect
-                            width="20"
-                            height="8"
-                            x="2"
-                            y="14"
-                            rx="2"
-                            ry="2"
-                          ></rect>{" "}
-                          <line x1="6" x2="6.01" y1="6" y2="6"></line>{" "}
-                          <line x1="6" x2="6.01" y1="18" y2="18"></line>
-                        </svg>
-                      </span>
-                      <span className="sfolder-tab-title">Backend</span>
-                    </span>
-                    <span className="sfolder-body">
-                      <span className="sfolder-desc">
-                        APIs, JavaScript/Python runtimes, databases &
-                        automation.
-                      </span>
-                      <span className="sfolder-meta">
-                        <span className="sfolder-count">02 · 09 items</span>
-                        <span className="sfolder-action">
-                          <span>Open</span>
-                          <svg
-                            xmlns="http://www.w3.org/2000/svg"
-                            width="14"
-                            height="14"
-                            viewBox="0 0 24 24"
-                            fill="none"
-                            stroke="currentColor"
-                            strokeWidth="2"
-                            strokeLinecap="round"
-                            strokeLinejoin="round"
-                            className="lucide lucide-plus sfolder-action-icon"
-                            aria-hidden="true"
-                          >
-                            {" "}
-                            <path d="M5 12h14"></path>{" "}
-                            <path d="M12 5v14"></path>
-                          </svg>
-                        </span>
-                      </span>
-                    </span>
-                  </span>{" "}
-                </button>{" "}
-              </div>{" "}
-            </div>{" "}
-          </div>{" "}
-          <div
-            className={slotClass(2)}
-            style={{ "--folder-accent": "var(--warning)" }}
-          >
-            {" "}
-            <div className="sfolder-unit">
-              {" "}
-              <div className="sfolder-box">
-                {" "}
-                <div className="sfolder-aura" aria-hidden="true"></div>{" "}
-                <div className="sfolder-peek" aria-hidden="true">
-                  {" "}
-                  <span
-                    className="sfolder-peek-tile"
-                    style={{
-                      "--peek-start": "15%",
-                      "--peek-bottom": "80%",
-                      "--peek-rot": "-15deg",
-                      "--peek-scale": "0.92",
-                      "--peek-idx": "0",
-                      zIndex: "1",
-                    }}
-                  >
-                    <img
-                      alt=""
-                      aria-hidden="true"
-                      loading="lazy"
-                      width="26"
-                      height="26"
-                      decoding="async"
-                      data-nimg="1"
-                      className="stack-item-logo sfolder-peek-logo"
-                      style={{ color: "transparent" }}
-                      src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/git/git-original.svg"
-                    />
-                  </span>
-                  <span
-                    className="sfolder-peek-tile"
-                    style={{
-                      "--peek-start": "28%",
-                      "--peek-bottom": "85%",
-                      "--peek-rot": "-9deg",
-                      "--peek-scale": "0.97",
-                      "--peek-idx": "1",
-                      zIndex: "2",
-                    }}
-                  >
-                    <img
-                      alt=""
-                      aria-hidden="true"
-                      loading="lazy"
-                      width="26"
-                      height="26"
-                      decoding="async"
-                      data-nimg="1"
-                      className="stack-item-logo sfolder-peek-logo"
-                      style={{ color: "transparent" }}
-                      src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/railway/railway-original.svg"
-                    />
-                  </span>
-                  <span
-                    className="sfolder-peek-tile"
-                    style={{
-                      "--peek-start": "41%",
-                      "--peek-bottom": "87%",
-                      "--peek-rot": "-3deg",
-                      "--peek-scale": "1.02",
-                      "--peek-idx": "2",
-                      zIndex: "3",
-                    }}
-                  >
-                    <img
-                      alt=""
-                      aria-hidden="true"
-                      loading="lazy"
-                      width="26"
-                      height="26"
-                      decoding="async"
-                      data-nimg="1"
-                      className="stack-item-logo sfolder-peek-logo stack-item-logo--dark-invert"
-                      style={{ color: "transparent" }}
-                      src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/vercel/vercel-original.svg"
-                    />
-                  </span>
-                  <span
-                    className="sfolder-peek-tile"
-                    style={{
-                      "--peek-start": "54%",
-                      "--peek-bottom": "84%",
-                      "--peek-rot": "4deg",
-                      "--peek-scale": "1.04",
-                      "--peek-idx": "3",
-                      zIndex: "4",
-                    }}
-                  >
-                    <img
-                      alt=""
-                      aria-hidden="true"
-                      loading="lazy"
-                      width="26"
-                      height="26"
-                      decoding="async"
-                      data-nimg="1"
-                      className="stack-item-logo sfolder-peek-logo"
-                      style={{ color: "transparent" }}
-                      src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/linux/linux-original.svg"
-                    />
-                  </span>
-                  <span
-                    className="sfolder-peek-tile"
-                    style={{
-                      "--peek-start": "69%",
-                      "--peek-bottom": "71%",
-                      "--peek-rot": "10deg",
-                      "--peek-scale": "0.98",
-                      "--peek-idx": "4",
-                      zIndex: "3",
-                    }}
-                  >
-                    <img
-                      alt=""
-                      aria-hidden="true"
-                      loading="lazy"
-                      width="26"
-                      height="26"
-                      decoding="async"
-                      data-nimg="1"
-                      className="stack-item-logo sfolder-peek-logo"
-                      style={{ color: "transparent" }}
-                      src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/windows11/windows11-original.svg"
-                    />
-                  </span>
-                  <span
-                    className="sfolder-peek-tile"
-                    style={{
-                      "--peek-start": "83%",
-                      "--peek-bottom": "58%",
-                      "--peek-rot": "16deg",
-                      "--peek-scale": "0.93",
-                      "--peek-idx": "5",
-                      zIndex: "2",
-                    }}
-                  >
-                    <img
-                      alt=""
-                      aria-hidden="true"
-                      loading="lazy"
-                      width="26"
-                      height="26"
-                      decoding="async"
-                      data-nimg="1"
-                      className="stack-item-logo sfolder-peek-logo"
-                      style={{ color: "transparent" }}
-                      src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/vscode/vscode-original.svg"
-                    />
-                  </span>{" "}
-                </div>{" "}
-                <div
-                  id="_R_tlf6ivb_-tools"
-                  className="sfolder-cloud"
-                  aria-hidden="true"
-                  role="region"
-                  aria-label="Tools & DevOps"
-                >
-                  {" "}
-                  <div className="sfolder-cloud-row">
-                    {" "}
-                    <span
-                      className="sfolder-pill"
-                      title="Postman"
-                      style={{
-                        "--pill-rot": "-0.6deg",
-                        "--pill-arch": "2.3px",
-                        "--pill-idx": "6",
-                      }}
-                    >
-                      <img
-                        alt=""
-                        aria-hidden="true"
-                        loading="lazy"
-                        width="18"
-                        height="18"
-                        decoding="async"
-                        data-nimg="1"
-                        className="stack-item-logo sfolder-pill-logo"
-                        style={{ color: "transparent" }}
-                        src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/postman/postman-original.svg"
-                      />
-                      <span className="sfolder-pill-name">Postman</span>
-                    </span>
-                    <span
-                      className="sfolder-pill"
-                      title="Java"
-                      style={{
-                        "--pill-rot": "3.6deg",
-                        "--pill-arch": "2.3px",
-                        "--pill-idx": "7",
-                      }}
-                    >
-                      <img
-                        alt=""
-                        aria-hidden="true"
-                        loading="lazy"
-                        width="18"
-                        height="18"
-                        decoding="async"
-                        data-nimg="1"
-                        className="stack-item-logo sfolder-pill-logo"
-                        style={{ color: "transparent" }}
-                        src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/java/java-original.svg"
-                      />
-                      <span className="sfolder-pill-name">Java</span>
-                    </span>{" "}
-                  </div>{" "}
-                  <div className="sfolder-cloud-row">
-                    {" "}
-                    <span
-                      className="sfolder-pill"
-                      title="Linux"
-                      style={{
-                        "--pill-rot": "-5.6deg",
-                        "--pill-arch": "4.5px",
-                        "--pill-idx": "3",
-                      }}
-                    >
-                      <img
-                        alt=""
-                        aria-hidden="true"
-                        loading="lazy"
-                        width="18"
-                        height="18"
-                        decoding="async"
-                        data-nimg="1"
-                        className="stack-item-logo sfolder-pill-logo"
-                        style={{ color: "transparent" }}
-                        src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/linux/linux-original.svg"
-                      />
-                      <span className="sfolder-pill-name">Linux</span>
-                    </span>
-                    <span
-                      className="sfolder-pill"
-                      title="Windows"
-                      style={{
-                        "--pill-rot": "-1.4deg",
-                        "--pill-arch": "0px",
-                        "--pill-idx": "4",
-                      }}
-                    >
-                      <img
-                        alt=""
-                        aria-hidden="true"
-                        loading="lazy"
-                        width="18"
-                        height="18"
-                        decoding="async"
-                        data-nimg="1"
-                        className="stack-item-logo sfolder-pill-logo"
-                        style={{ color: "transparent" }}
-                        src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/windows11/windows11-original.svg"
-                      />
-                      <span className="sfolder-pill-name">Windows</span>
-                    </span>
-                    <span
-                      className="sfolder-pill"
-                      title="Visual Studio Code"
-                      style={{
-                        "--pill-rot": "2.8deg",
-                        "--pill-arch": "4.5px",
-                        "--pill-idx": "5",
-                      }}
-                    >
-                      <img
-                        alt=""
-                        aria-hidden="true"
-                        loading="lazy"
-                        width="18"
-                        height="18"
-                        decoding="async"
-                        data-nimg="1"
-                        className="stack-item-logo sfolder-pill-logo"
-                        style={{ color: "transparent" }}
-                        src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/vscode/vscode-original.svg"
-                      />
-                      <span className="sfolder-pill-name">VS Code</span>
-                    </span>{" "}
-                  </div>{" "}
-                  <div className="sfolder-cloud-row">
-                    {" "}
-                    <span
-                      className="sfolder-pill"
-                      title="Git"
-                      style={{
-                        "--pill-rot": "-4.2deg",
-                        "--pill-arch": "4.5px",
-                        "--pill-idx": "0",
-                      }}
-                    >
-                      <img
-                        alt=""
-                        aria-hidden="true"
-                        loading="lazy"
-                        width="18"
-                        height="18"
-                        decoding="async"
-                        data-nimg="1"
-                        className="stack-item-logo sfolder-pill-logo"
-                        style={{ color: "transparent" }}
-                        src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/git/git-original.svg"
-                      />
-                      <span className="sfolder-pill-name">Git</span>
-                    </span>
-                    <span
-                      className="sfolder-pill"
-                      title="Railway"
-                      style={{
-                        "--pill-rot": "0deg",
-                        "--pill-arch": "0px",
-                        "--pill-idx": "1",
-                      }}
-                    >
-                      <img
-                        alt=""
-                        aria-hidden="true"
-                        loading="lazy"
-                        width="18"
-                        height="18"
-                        decoding="async"
-                        data-nimg="1"
-                        className="stack-item-logo sfolder-pill-logo"
-                        style={{ color: "transparent" }}
-                        src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/railway/railway-original.svg"
-                      />
-                      <span className="sfolder-pill-name">Railway</span>
-                    </span>
-                    <span
-                      className="sfolder-pill"
-                      title="Vercel"
-                      style={{
-                        "--pill-rot": "4.2deg",
-                        "--pill-arch": "4.5px",
-                        "--pill-idx": "2",
-                      }}
-                    >
-                      <img
-                        alt=""
-                        aria-hidden="true"
-                        loading="lazy"
-                        width="18"
-                        height="18"
-                        decoding="async"
-                        data-nimg="1"
-                        className="stack-item-logo sfolder-pill-logo stack-item-logo--dark-invert"
-                        style={{ color: "transparent" }}
-                        src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/vercel/vercel-original.svg"
-                      />
-                      <span className="sfolder-pill-name">Vercel</span>
-                    </span>{" "}
-                  </div>{" "}
-                </div>{" "}
-                <button
-                  type="button"
-                  className="sfolder-pocket"
-                  aria-expanded={open === 2}
-                  onClick={() => setOpen(open === 2 ? null : 2)}
-                  aria-controls="_R_tlf6ivb_-tools"
-                >
-                  {" "}
-                  <svg
-                    className="sfolder-svg"
-                    viewBox="0 0 340 184"
-                    fill="none"
-                    aria-hidden="true"
-                  >
-                    {" "}
-                    <path
-                      className="sfolder-svg-shape"
-                      d="M 1 22 A 21 21 0 0 1 22 1 L 176 1 C 226 1 226 57 276 57 L 318 57 A 21 21 0 0 1 339 78 L 339 162 A 21 21 0 0 1 318 183 L 22 183 A 21 21 0 0 1 1 162 Z"
-                    ></path>
-                  </svg>
-                  <span className="sfolder-content">
-                    <span className="sfolder-tab">
-                      <span className="sfolder-tab-icon" aria-hidden="true">
-                        <svg
-                          xmlns="http://www.w3.org/2000/svg"
-                          width="17"
-                          height="17"
-                          viewBox="0 0 24 24"
-                          fill="none"
-                          stroke="currentColor"
-                          strokeWidth="2"
-                          strokeLinecap="round"
-                          strokeLinejoin="round"
-                          className="lucide lucide-wrench"
-                          aria-hidden="true"
-                        >
-                          {" "}
-                          <path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.106-3.105c.32-.322.863-.22.983.218a6 6 0 0 1-8.259 7.057l-7.91 7.91a1 1 0 0 1-2.999-3l7.91-7.91a6 6 0 0 1 7.057-8.259c.438.12.54.662.219.984z"></path>
-                        </svg>
-                      </span>
-                      <span className="sfolder-tab-title">Tools & DevOps</span>
-                    </span>
-                    <span className="sfolder-body">
-                      <span className="sfolder-desc">
-                        Version control, cloud hosting, environments & API
-                        testing.
-                      </span>
-                      <span className="sfolder-meta">
-                        <span className="sfolder-count">03 · 08 items</span>
-                        <span className="sfolder-action">
-                          <span>Open</span>
-                          <svg
-                            xmlns="http://www.w3.org/2000/svg"
-                            width="14"
-                            height="14"
-                            viewBox="0 0 24 24"
-                            fill="none"
-                            stroke="currentColor"
-                            strokeWidth="2"
-                            strokeLinecap="round"
-                            strokeLinejoin="round"
-                            className="lucide lucide-plus sfolder-action-icon"
-                            aria-hidden="true"
-                          >
-                            {" "}
-                            <path d="M5 12h14"></path>{" "}
-                            <path d="M12 5v14"></path>
-                          </svg>
-                        </span>
-                      </span>
-                    </span>
-                  </span>{" "}
-                </button>{" "}
-              </div>{" "}
-            </div>{" "}
-          </div>{" "}
+            </div>
+          ))}
         </div>{" "}
       </div>{" "}
     </section>

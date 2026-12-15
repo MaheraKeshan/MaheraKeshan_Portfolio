@@ -19,7 +19,7 @@ export default function Services() {
               <span className="portfolio-eyebrow">What I Do</span>{" "}
               <h2 className="portfolio-section-title">
                 {" "}
-                Comprehensive digital solutions tailored for your business{" "}
+                Engineering across the full stack — with AI where it counts{" "}
               </h2>{" "}
             </div>{" "}
           </div>{" "}
