@@ -1,6 +1,16 @@
 import Link from "next/link";
+import FooterStickers from "@/components/ui/FooterStickers";
+import { site } from "@/data/site";
+import type { Dict, Locale } from "@/data/i18n";
 
-export default function Footer() {
+export default function Footer({
+  dict,
+  locale,
+}: {
+  dict: Dict;
+  locale: Locale;
+}) {
+  const t = dict.footer;
   return (
     <footer
       id="contact"
@@ -40,7 +50,7 @@ export default function Footer() {
               {" "}
               <h3 className="nudge-footer-heading text-[1.4rem] md:text-[1.55rem]">
                 {" "}
-                Navigation{" "}
+                {t.navigation}{" "}
               </h3>{" "}
               <ul className="flex flex-col gap-1.5 text-[0.95rem] font-medium text-foreground/80">
                 {" "}
@@ -50,7 +60,7 @@ export default function Footer() {
                     className="hover:text-primary hover:underline underline-offset-4 transition-colors"
                     href="#projects"
                   >
-                    Projects
+                    {t.projects}
                   </a>{" "}
                 </li>
                 <li>
@@ -59,7 +69,7 @@ export default function Footer() {
                     className="hover:text-primary hover:underline underline-offset-4 transition-colors"
                     href="#skills"
                   >
-                    Skills
+                    {t.skills}
                   </a>{" "}
                 </li>
                 <li>
@@ -68,16 +78,16 @@ export default function Footer() {
                     className="hover:text-primary hover:underline underline-offset-4 transition-colors"
                     href="#github"
                   >
-                    GitHub Activity
+                    {t.githubActivity}
                   </a>{" "}
                 </li>
                 <li>
                   {" "}
                   <Link
                     className="hover:text-primary hover:underline underline-offset-4 transition-colors"
-                    href="/en/cv"
+                    href={`/${locale}/cv`}
                   >
-                    CV / Resume
+                    {t.cv}
                   </Link>{" "}
                 </li>
               </ul>{" "}
@@ -86,48 +96,48 @@ export default function Footer() {
               {" "}
               <h3 className="nudge-footer-heading text-[1.4rem] md:text-[1.55rem]">
                 {" "}
-                Connect{" "}
+                {t.connect}{" "}
               </h3>{" "}
               <ul className="flex flex-col gap-1.5 text-[0.95rem] font-medium text-foreground/80">
                 {" "}
                 <li>
                   {" "}
                   <a
-                    href="https://github.com/MaheraKeshan"
+                    href={`https://github.com/${site.github}`}
                     target="_blank"
                     rel="noreferrer"
                     className="hover:text-primary hover:underline underline-offset-4 transition-colors"
                   >
-                    GitHub
+                    {dict.nav.github}
                   </a>{" "}
                 </li>{" "}
                 <li>
                   {" "}
                   <a
-                    href="https://www.linkedin.com/in/mahera-keshan-4611a632b"
+                    href={site.linkedin}
                     target="_blank"
                     rel="noreferrer"
                     className="hover:text-primary hover:underline underline-offset-4 transition-colors"
                   >
-                    LinkedIn
+                    {dict.nav.linkedin}
                   </a>{" "}
                 </li>{" "}
                 <li>
                   {" "}
                   <a
-                    href="mailto:mahera.keshan0@gmail.com"
+                    href={`mailto:${site.email}`}
                     className="hover:text-primary hover:underline underline-offset-4 transition-colors"
                   >
-                    Email
+                    {dict.nav.email}
                   </a>{" "}
                 </li>{" "}
                 <li>
                   {" "}
                   <a
-                    href="tel:+94776006217"
+                    href={`tel:${site.phone.replace(/\s/g, "")}`}
                     className="hover:text-primary hover:underline underline-offset-4 transition-colors"
                   >
-                    Phone
+                    {dict.nav.phone}
                   </a>{" "}
                 </li>{" "}
               </ul>{" "}
@@ -136,11 +146,11 @@ export default function Footer() {
               {" "}
               <h3 className="nudge-footer-heading text-[1.4rem] md:text-[1.55rem]">
                 {" "}
-                Workspace{" "}
+                {t.workspace}{" "}
               </h3>{" "}
               <ul className="flex flex-col gap-1.5 text-[0.95rem] font-medium text-foreground/80">
                 {" "}
-                <li>Colombo, Sri Lanka · UTC+5:30</li>{" "}
+                <li>{t.location}</li>{" "}
                 <li className="inline-flex items-center justify-center sm:justify-start gap-2 font-mono text-[0.84rem] text-secondary">
                   {" "}
                   <span
@@ -148,16 +158,16 @@ export default function Footer() {
                     aria-hidden="true"
                   ></span>
                   <span className="inline-flex flex-wrap items-center justify-center sm:justify-start gap-1.5">
-                    <span>git: open to work</span>
+                    <span>{t.openToWork}</span>
                   </span>{" "}
                 </li>{" "}
                 <li>
                   {" "}
                   <a
-                    href="mailto:mahera.keshan0@gmail.com"
+                    href={`mailto:${site.email}`}
                     className="inline-flex items-center gap-1 text-primary hover:text-primary-strong hover:underline underline-offset-4 transition-colors font-semibold"
                   >
-                    <span>Get in touch</span>
+                    <span>{t.getInTouch}</span>
                     <svg
                       xmlns="http://www.w3.org/2000/svg"
                       width="14"
@@ -185,7 +195,7 @@ export default function Footer() {
               htmlFor="footer-cli-input"
               className="text-[0.95rem] font-medium text-foreground text-center sm:text-start"
             >
-              Run a command or copy my email.
+              {t.cliLabel}
             </label>{" "}
             <form dir="ltr" className="w-full flex items-center gap-2">
               {" "}
@@ -200,7 +210,7 @@ export default function Footer() {
                 <input
                   id="footer-cli-input"
                   type="text"
-                  placeholder="mahera.keshan0@gmail.com or 'help'"
+                  placeholder={t.cliPlaceholder}
                   autoComplete="off"
                   spellCheck="false"
                   className="nudge-footer-input"
@@ -209,383 +219,25 @@ export default function Footer() {
               </div>{" "}
               <button type="submit" className="nudge-footer-btn">
                 {" "}
-                <span>COPY</span>{" "}
+                <span>{t.copy}</span>{" "}
               </button>{" "}
             </form>{" "}
           </div>{" "}
         </div>{" "}
-        <div dir="ltr" className="nudge-footer-stage mt-10 md:mt-14">
-          {" "}
-          <div className="nudge-footer-wordmark" aria-hidden="true">
-            MAHERA
-          </div>{" "}
-          <div
-            aria-hidden="true"
-            className="nudge-piece"
-            style={{
-              "--nx": "16%",
-              "--ny": "82%",
-              "--ns": "11.2%",
-              "--nmx": "15%",
-              "--nmy": "82%",
-              "--nms": "17%",
-              transform:
-                "translate(-50%, -50%) translate3d(0px, 0px, 0px)\n                  rotate(-14deg)",
-            }}
-          >
-            {" "}
-            <svg
-              viewBox="0 0 120 120"
-              className="w-full h-full"
-              aria-hidden="true"
-            >
-              {" "}
-              <path
-                d="M18 46 L30 22 Q33 17 39 17 H81 Q87 17 90 22 L102 46 L106 86 Q106 96 96 98 L24 98 Q14 96 14 86 Z"
-                fill="var(--nf-sticker-fill)"
-                stroke="var(--nf-sticker-ink)"
-                strokeWidth="3.5"
-                strokeLinejoin="round"
-              ></path>{" "}
-              <path
-                d="M17 78 L27 65 M103 78 L93 65 M24 92 H96"
-                stroke="var(--nf-sticker-ink)"
-                strokeWidth="2.5"
-                strokeLinecap="round"
-                opacity="0.45"
-              ></path>{" "}
-              <rect
-                x="27"
-                y="22"
-                width="66"
-                height="48"
-                rx="12"
-                fill="var(--nf-sticker-fill)"
-                stroke="var(--nf-sticker-ink)"
-                strokeWidth="3.5"
-              ></rect>{" "}
-              <path
-                d="M47 40 L38 46 L47 52 M73 40 L82 46 L73 52 M64 36 L56 56"
-                fill="none"
-                stroke="var(--primary)"
-                strokeWidth="3.8"
-                strokeLinecap="round"
-                strokeLinejoin="round"
-              ></path>{" "}
-            </svg>{" "}
-          </div>{" "}
-          <div
-            aria-hidden="true"
-            className="nudge-piece nudge-piece--desktop-only"
-            style={{
-              "--nx": "29%",
-              "--ny": "26%",
-              "--ns": "11.8%",
-              transform:
-                "translate(-50%, -50%) translate3d(0px, 0px, 0px)\n                  rotate(7deg)",
-            }}
-          >
-            {" "}
-            <svg
-              viewBox="0 0 128 112"
-              className="w-full h-full"
-              aria-hidden="true"
-            >
-              {" "}
-              <rect
-                x="16"
-                y="20"
-                width="100"
-                height="78"
-                rx="14"
-                fill="var(--nf-sticker-ink)"
-              ></rect>{" "}
-              <rect
-                x="10"
-                y="14"
-                width="100"
-                height="78"
-                rx="14"
-                fill="var(--nf-sticker-fill)"
-                stroke="var(--nf-sticker-ink)"
-                strokeWidth="3.5"
-              ></rect>{" "}
-              <line
-                x1="10"
-                y1="36"
-                x2="110"
-                y2="36"
-                stroke="var(--nf-sticker-ink)"
-                strokeWidth="3"
-              ></line>{" "}
-              <circle cx="25" cy="25" r="3.5" fill="var(--primary)"></circle>{" "}
-              <circle
-                cx="37"
-                cy="25"
-                r="3.5"
-                fill="var(--nf-sticker-ink)"
-                opacity="0.65"
-              ></circle>{" "}
-              <circle
-                cx="49"
-                cy="25"
-                r="3.5"
-                fill="var(--nf-sticker-ink)"
-                opacity="0.4"
-              ></circle>{" "}
-              <path
-                d="M26 52 L39 60 L26 68"
-                fill="none"
-                stroke="var(--primary)"
-                strokeWidth="4"
-                strokeLinecap="round"
-                strokeLinejoin="round"
-              ></path>{" "}
-              <line
-                x1="46"
-                y1="70"
-                x2="66"
-                y2="70"
-                stroke="var(--nf-sticker-ink)"
-                strokeWidth="4"
-                strokeLinecap="round"
-              ></line>{" "}
-              <line
-                x1="26"
-                y1="80"
-                x2="86"
-                y2="80"
-                stroke="var(--nf-sticker-ink)"
-                strokeWidth="2.8"
-                strokeLinecap="round"
-                opacity="0.45"
-              ></line>{" "}
-            </svg>{" "}
-          </div>{" "}
-          <div
-            aria-hidden="true"
-            className="nudge-piece"
-            style={{
-              "--nx": "50%",
-              "--ny": "56%",
-              "--ns": "12.6%",
-              "--nmx": "52%",
-              "--nmy": "53%",
-              "--nms": "18.5%",
-              transform:
-                "translate(-50%, -50%) translate3d(0px, 0px, 0px)\n                  rotate(-4deg)",
-            }}
-          >
-            {" "}
-            <svg
-              viewBox="0 0 130 120"
-              className="w-full h-full"
-              aria-hidden="true"
-            >
-              {" "}
-              <path
-                d="M65 8 C74 8 80 14 86 15 C94 16 102 14 108 21 C114 27 112 35 115 43 C119 50 124 57 122 66 C120 75 113 79 111 87 C109 95 108 103 99 107 C91 110 83 106 75 109 C68 112 60 116 52 112 C44 108 38 104 30 104 C21 104 14 98 13 89 C12 81 17 74 13 66 C9 58 6 50 10 42 C14 34 22 32 26 24 C30 16 37 11 46 13 C54 15 58 8 65 8 Z"
-                fill="var(--primary)"
-                stroke="var(--nf-sticker-ink)"
-                strokeWidth="3.2"
-                strokeLinejoin="round"
-              ></path>{" "}
-              <text
-                x="65"
-                y="53"
-                textAnchor="middle"
-                fill="var(--primary-foreground)"
-                fontSize="27"
-                fontWeight="700"
-                style={{
-                  fontFamily: "var(--font-lilita), Impact, sans-serif",
-                  letterSpacing: "-0.02em",
-                }}
-              >
-                {" "}
-                DEV{" "}
-              </text>{" "}
-              <text
-                x="65"
-                y="80"
-                textAnchor="middle"
-                fill="var(--primary-foreground)"
-                fontSize="26"
-                fontWeight="700"
-                style={{
-                  fontFamily: "var(--font-lilita), Impact, sans-serif",
-                  letterSpacing: "-0.02em",
-                }}
-              >
-                {" "}
-                CLUB{" "}
-              </text>{" "}
-              <circle
-                cx="52"
-                cy="92"
-                r="3.4"
-                fill="var(--primary-foreground)"
-              ></circle>{" "}
-              <circle
-                cx="65"
-                cy="94"
-                r="3.4"
-                fill="var(--primary-foreground)"
-              ></circle>{" "}
-              <circle
-                cx="78"
-                cy="92"
-                r="3.4"
-                fill="var(--primary-foreground)"
-              ></circle>{" "}
-            </svg>{" "}
-          </div>{" "}
-          <div
-            aria-hidden="true"
-            className="nudge-piece"
-            style={{
-              "--nx": "72%",
-              "--ny": "80%",
-              "--ns": "11.5%",
-              "--nmx": "85%",
-              "--nmy": "79%",
-              "--nms": "17%",
-              transform:
-                "translate(-50%, -50%) translate3d(0px, 0px, 0px)\n                  rotate(-5deg)",
-            }}
-          >
-            {" "}
-            <svg
-              viewBox="0 0 120 120"
-              className="w-full h-full"
-              aria-hidden="true"
-            >
-              {" "}
-              <path
-                d="M38 28 C34 20 44 15 39 8 M56 26 C52 18 62 12 57 5 M74 28 C70 20 80 15 75 8"
-                fill="none"
-                stroke="var(--primary)"
-                strokeWidth="3.5"
-                strokeLinecap="round"
-              ></path>{" "}
-              <path
-                d="M84 48 H94 C103 48 106 56 106 64 C106 72 102 80 93 80 H84"
-                fill="var(--nf-sticker-fill)"
-                stroke="var(--nf-sticker-ink)"
-                strokeWidth="3.5"
-                strokeLinecap="round"
-              ></path>{" "}
-              <path
-                d="M85 56 H92 C96 56 98 60 98 64 C98 68 96 72 91 72 H85"
-                fill="var(--nf-sticker-ink)"
-              ></path>{" "}
-              <path
-                d="M22 40 H86 V78 C86 94 74 104 54 104 C34 104 22 94 22 78 Z"
-                fill="var(--nf-sticker-fill)"
-                stroke="var(--nf-sticker-ink)"
-                strokeWidth="3.5"
-                strokeLinejoin="round"
-              ></path>{" "}
-              <ellipse
-                cx="54"
-                cy="40"
-                rx="32"
-                ry="7"
-                fill="var(--nf-sticker-fill)"
-                stroke="var(--nf-sticker-ink)"
-                strokeWidth="3.5"
-              ></ellipse>{" "}
-              <ellipse
-                cx="54"
-                cy="40"
-                rx="24"
-                ry="3.8"
-                fill="var(--nf-sticker-ink)"
-                opacity="0.22"
-              ></ellipse>{" "}
-              <text
-                x="54"
-                y="80"
-                textAnchor="middle"
-                fill="var(--nf-sticker-ink)"
-                fontSize="26"
-                fontWeight="700"
-                style={{ fontFamily: "var(--font-mono), monospace" }}
-              >
-                {" "}
-                {"{"} {"}"}{" "}
-              </text>{" "}
-            </svg>{" "}
-          </div>{" "}
-          <div
-            aria-hidden="true"
-            className="nudge-piece nudge-piece--desktop-only"
-            style={{
-              "--nx": "86%",
-              "--ny": "27%",
-              "--ns": "11.2%",
-              transform:
-                "translate(-50%, -50%) translate3d(0px, 0px, 0px)\n                  rotate(11deg)",
-            }}
-          >
-            {" "}
-            <svg
-              viewBox="0 0 120 120"
-              className="w-full h-full"
-              aria-hidden="true"
-            >
-              {" "}
-              <circle
-                cx="95"
-                cy="24"
-                r="3.5"
-                fill="var(--primary)"
-                stroke="var(--nf-sticker-ink)"
-                strokeWidth="2.2"
-              ></circle>{" "}
-              <circle
-                cx="105"
-                cy="34"
-                r="2.5"
-                fill="var(--primary)"
-                stroke="var(--nf-sticker-ink)"
-                strokeWidth="1.8"
-              ></circle>{" "}
-              <path
-                d="M60 102 C56 99 16 72 16 42 C16 25 29 14 44 14 C53 14 58 19 60 24 C62 19 67 14 76 14 C91 14 104 25 104 42 C104 72 64 99 60 102 Z"
-                fill="var(--nf-sticker-fill)"
-                stroke="var(--nf-sticker-ink)"
-                strokeWidth="3.5"
-                strokeLinejoin="round"
-              ></path>{" "}
-              <path
-                d="M35 34 L37 40 L43 42 L37 44 L35 50 L33 44 L27 42 L33 40 Z"
-                fill="var(--primary)"
-              ></path>{" "}
-              <path
-                d="M49 52 L40 60 L49 68 M71 52 L80 60 L71 68 M63 48 L57 72"
-                fill="none"
-                stroke="var(--nf-sticker-ink)"
-                strokeWidth="3.6"
-                strokeLinecap="round"
-                strokeLinejoin="round"
-              ></path>{" "}
-            </svg>{" "}
-          </div>{" "}
-        </div>{" "}
+        <FooterStickers />
         <div className="mt-6 md:mt-8 pt-5 border-t border-border flex flex-col-reverse sm:flex-row items-center justify-between gap-4 text-xs sm:text-sm text-muted px-6 sm:px-0 sm:pe-16">
           {" "}
           <p className="text-center sm:text-start">
             {" "}
-            © 2026 Mahera Keshan. All rights reserved.{" "}
+            {t.rights}{" "}
           </p>{" "}
           <div className="flex flex-wrap items-center justify-center gap-x-3 gap-y-1">
             {" "}
             <Link
               className="hover:text-foreground hover:underline underline-offset-4 transition-colors font-mono text-xs"
-              href="/en/cv"
+              href={`/${locale}/cv`}
             >
-              CV
+              {t.cvLink}
             </Link>{" "}
           </div>{" "}
         </div>{" "}

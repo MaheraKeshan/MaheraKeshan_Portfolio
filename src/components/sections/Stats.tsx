@@ -1,5 +1,7 @@
 import CountUp from "@/components/ui/CountUp";
+import { Reveal, Stagger } from "@/components/anim";
 import { site } from "@/data/site";
+import type { Dict } from "@/data/i18n";
 
 const STATS = {
   projects: 14,
@@ -8,7 +10,7 @@ const STATS = {
   years: new Date().getFullYear() - site.careerStart,
 };
 
-export default function Stats() {
+export default function Stats({ dict }: { dict: Dict }) {
   return (
     <section
       aria-label="Highlights"
@@ -17,10 +19,12 @@ export default function Stats() {
       {" "}
       <div className="portfolio-container">
         {" "}
-        <div
-          className="grid grid-cols-1 min-[400px]:grid-cols-2 lg:grid-cols-4 gap-px bg-border border border-border rounded-2xl overflow-hidden"
-          role="list"
-        >
+        <Stagger>
+          <Reveal>
+            <div
+              className="grid grid-cols-1 min-[400px]:grid-cols-2 lg:grid-cols-4 gap-px bg-border border border-border rounded-2xl overflow-hidden"
+              role="list"
+            >
           {" "}
           <div
             className="group flex flex-col gap-3 px-5 py-6 min-[400px]:px-6 min-[400px]:py-8 md:px-10 bg-background transition-colors duration-500 hover:bg-card-bg-soft"
@@ -55,10 +59,10 @@ export default function Stats() {
               <span className="text-primary">+</span>
             </span>
             <span className="text-sm text-muted group-hover:text-foreground transition-colors duration-500">
-              Projects Built
+              {dict.stats.projects.label}
             </span>
             <span className="text-xs leading-relaxed text-muted-soft">
-              From e-commerce to AI chatbots
+              {dict.stats.projects.caption}
             </span>{" "}
           </div>{" "}
           <div
@@ -93,10 +97,10 @@ export default function Stats() {
               <span className="text-primary">+</span>
             </span>
             <span className="text-sm text-muted group-hover:text-foreground transition-colors duration-500">
-              Technologies
+              {dict.stats.technologies.label}
             </span>
             <span className="text-xs leading-relaxed text-muted-soft">
-              JS/TS, Python, C#, React, Node & more
+              {dict.stats.technologies.caption}
             </span>{" "}
           </div>{" "}
           <div
@@ -130,10 +134,10 @@ export default function Stats() {
               <span className="text-primary">+</span>
             </span>
             <span className="text-sm text-muted group-hover:text-foreground transition-colors duration-500">
-              NLP Algorithms
+              {dict.stats.algorithms.label}
             </span>
             <span className="text-xs leading-relaxed text-muted-soft">
-              Powering my AI chatbots
+              {dict.stats.algorithms.caption}
             </span>{" "}
           </div>{" "}
           <div
@@ -169,13 +173,15 @@ export default function Stats() {
               <span className="text-primary">+</span>
             </span>
             <span className="text-sm text-muted group-hover:text-foreground transition-colors duration-500">
-              Years Coding
+              {dict.stats.years.label}
             </span>
             <span className="text-xs leading-relaxed text-muted-soft">
-              Coding since 2023
+              {dict.stats.years.caption}
             </span>{" "}
           </div>{" "}
-        </div>{" "}
+        </div>
+          </Reveal>
+        </Stagger>{" "}
       </div>{" "}
     </section>
   );

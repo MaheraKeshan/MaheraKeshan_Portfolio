@@ -1,8 +1,19 @@
+"use client";
+
 import AvailabilityBadge from "@/components/ui/AvailabilityBadge";
+import { Magnetic } from "@/components/anim";
+import type { Dict } from "@/data/i18n";
 
 import Link from "next/link";
+import { motion, useReducedMotion, useScroll, useTransform } from "motion/react";
 
-export default function Hero() {
+// Softer, slower curve for the hero entrance (gentle deceleration, no snap).
+const HERO_EASE = [0.22, 0.61, 0.36, 1] as const;
+
+export default function Hero({ dict }: { dict: Dict }) {
+  const reduced = useReducedMotion();
+  const { scrollY } = useScroll();
+  const heroY = useTransform(scrollY, [0, 500], [0, reduced ? 0 : 28]);
   return (
     <section className="relative min-h-[86svh] flex flex-col justify-center overflow-hidden">
       {" "}
@@ -16,40 +27,67 @@ export default function Hero() {
           {" "}
           <div className="flex min-w-0 flex-col gap-6">
             {" "}
-            <div className="inline-flex flex-wrap items-center gap-x-3 gap-y-2 text-sm text-muted">
+            <motion.div
+              initial={{ opacity: 0, y: 14 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.9, ease: HERO_EASE }}
+              className="inline-flex flex-wrap items-center gap-x-3 gap-y-2 text-sm text-muted"
+            >
               {" "}
               <span className="inline-flex items-center rounded-full border border-border bg-card-bg-soft px-3.5 py-1.5 text-xs font-medium text-foreground">
-                <AvailabilityBadge />
+                <AvailabilityBadge label={dict.hero.availability} />
               </span>
               <span className="text-xs font-medium text-muted">
-                Full-Stack Developer · Colombo, Sri Lanka
+                {dict.hero.location}
               </span>{" "}
-            </div>{" "}
+            </motion.div>{" "}
             <h1 className="portfolio-hero-title text-foreground">
               {" "}
               <span className="block overflow-hidden pb-[0.06em]">
-                <span className="block">I build full-stack</span>
+                <motion.span
+                  className="block"
+                  initial={{ y: "110%" }}
+                  animate={{ y: "0%" }}
+                  transition={{ delay: 0.3, duration: 1.2, ease: HERO_EASE }}
+                >
+                  {dict.hero.line1}
+                </motion.span>
               </span>
               <span className="block overflow-hidden pb-[0.1em]">
-                <span className="block">apps with AI inside.</span>
+                <motion.span
+                  className="block"
+                  initial={{ y: "110%" }}
+                  animate={{ y: "0%" }}
+                  transition={{ delay: 0.55, duration: 1.2, ease: HERO_EASE }}
+                >
+                  {dict.hero.line2}
+                </motion.span>
               </span>{" "}
             </h1>{" "}
-            <p className="text-base md:text-lg text-muted leading-relaxed max-w-[50ch]">
+            <motion.p
+              initial={{ opacity: 0, y: 14 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ delay: 0.95, duration: 1, ease: HERO_EASE }}
+              className="text-base md:text-lg text-muted leading-relaxed max-w-[50ch]"
+            >
               {" "}
-              Software Engineering graduate crafting MERN, Next.js and ASP.NET
-              applications with RESTful APIs, real-time features and AI-powered
-              tools — open to full-stack or AI-focused internships.{" "}
-            </p>{" "}
-            <div className="hero-ctas flex flex-wrap items-center gap-3 sm:gap-4">
+              {dict.hero.intro}{" "}
+            </motion.p>{" "}
+            <motion.div
+              initial={{ opacity: 0, y: 14 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ delay: 1.3, duration: 1, ease: HERO_EASE }}
+              className="hero-ctas flex flex-wrap items-center gap-3 sm:gap-4"
+            >
               {" "}
-              <span className="inline-block" tabIndex={0}>
+              <Magnetic className="inline-block" tabIndex={0}>
                 <a
                   className="group inline-flex items-center justify-center gap-2 min-h-[48px] px-6 py-3 rounded-full font-semibold text-sm md:text-base transition-[transform,background-color,border-color,box-shadow,color] duration-300 ease-[cubic-bezier(0.16,1,0.3,1)] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-primary touch-manipulation select-none active:scale-[0.97] bg-primary text-primary-foreground hover:bg-primary-strong shadow-lg shadow-primary/20"
                   target="_blank"
                   rel="noreferrer"
                   href="mailto:mahera.keshan0@gmail.com"
                 >
-                  Get in touch
+                  {dict.hero.getInTouch}
                   <span
                     className="inline-flex shrink-0 transition-transform duration-300 group-hover:scale-110"
                     aria-hidden="true"
@@ -94,13 +132,13 @@ export default function Hero() {
                     </span>
                   </span>
                 </a>
-              </span>
-              <span className="inline-block" tabIndex={0}>
+              </Magnetic>
+              <Magnetic className="inline-block" tabIndex={0}>
                 <a
                   className="group inline-flex items-center justify-center gap-2 min-h-[48px] px-6 py-3 rounded-full font-semibold text-sm md:text-base transition-[transform,background-color,border-color,box-shadow,color] duration-300 ease-[cubic-bezier(0.16,1,0.3,1)] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-primary touch-manipulation select-none active:scale-[0.97] bg-foreground/5 text-foreground border border-border hover:border-border-strong hover:bg-foreground/10"
                   href="#projects"
                 >
-                  View Projects
+                  {dict.hero.viewProjects}
                   <span
                     className="inline-flex shrink-0 transition-transform duration-300 group-hover:scale-110"
                     aria-hidden="true"
@@ -123,13 +161,13 @@ export default function Hero() {
                     </svg>
                   </span>
                 </a>
-              </span>
-              <span className="inline-block" tabIndex={0}>
+              </Magnetic>
+              <Magnetic className="inline-block" tabIndex={0}>
                 <Link
                   className="group inline-flex items-center justify-center gap-2 min-h-[48px] px-6 py-3 rounded-full font-semibold text-sm md:text-base transition-[transform,background-color,border-color,box-shadow,color] duration-300 ease-[cubic-bezier(0.16,1,0.3,1)] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-primary touch-manipulation select-none active:scale-[0.97] px-0 py-2 text-foreground font-medium portfolio-link ms-1"
                   href="/en/cv"
                 >
-                  View CV
+                  {dict.hero.viewCv}
                   <span
                     className="inline-flex shrink-0 transition-transform duration-300 group-hover:scale-110"
                     aria-hidden="true"
@@ -154,14 +192,19 @@ export default function Hero() {
                     </svg>
                   </span>
                 </Link>
-              </span>{" "}
-            </div>{" "}
-            <div
+              </Magnetic>{" "}
+            </motion.div>{" "}
+            <motion.div
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              transition={{ delay: 1.65, duration: 0.9, ease: HERO_EASE }}
               aria-label="Core stack"
               className="mt-2 pt-5 border-t border-border/70 flex flex-wrap items-center gap-x-5 gap-y-3"
             >
               {" "}
-              <span className="text-xs font-medium text-muted">Core stack</span>
+              <span className="text-xs font-medium text-muted">
+                {dict.hero.coreStack}
+              </span>
               <span className="flex items-center gap-4">
                 <span title="React" className="inline-flex items-center">
                   <img
@@ -242,9 +285,15 @@ export default function Hero() {
                   />
                 </span>
               </span>{" "}
-            </div>{" "}
+            </motion.div>{" "}
           </div>{" "}
-          <div className="relative justify-self-stretch md:justify-self-end w-full max-w-sm md:max-w-none md:w-full lg:w-[24.5rem]">
+          <motion.div
+            style={{ y: heroY }}
+            initial={{ opacity: 0, scale: reduced ? 1 : 0.97 }}
+            animate={{ opacity: 1, scale: 1 }}
+            transition={{ delay: 0.55, duration: 1.3, ease: HERO_EASE }}
+            className="relative justify-self-stretch md:justify-self-end w-full max-w-sm md:max-w-none md:w-full lg:w-[24.5rem]"
+          >
             {" "}
             <div className="relative aspect-[4/5] rounded-3xl overflow-hidden border border-border shadow-2xl bg-card-bg">
               {" "}
@@ -271,7 +320,7 @@ export default function Hero() {
                 className="pointer-events-none absolute inset-x-0 bottom-0 h-32 bg-gradient-to-t from-black/70 via-black/25 to-transparent"
               ></div>{" "}
             </div>{" "}
-          </div>{" "}
+          </motion.div>{" "}
         </div>{" "}
       </div>{" "}
     </section>

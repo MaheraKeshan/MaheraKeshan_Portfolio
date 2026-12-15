@@ -1,6 +1,8 @@
 "use client";
 
 import { useState } from "react";
+import { Reveal, Stagger } from "@/components/anim";
+import type { Dict } from "@/data/i18n";
 
 const DEVICON = "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/";
 const SIMPLE = "https://cdn.simpleicons.org/";
@@ -8,7 +10,7 @@ const SIMPLE = "https://cdn.simpleicons.org/";
 type Pill = { name: string; icon: string; invert?: boolean };
 
 interface Folder {
-  key: string;
+  key: "frontend" | "backend" | "tools";
   title: string;
   desc: string;
   count: string;
@@ -85,7 +87,7 @@ const folders: Folder[] = [
     key: "frontend",
     title: "Frontend",
     desc: "Interfaces in React & Next.js, styled with modern CSS.",
-    count: "01 · 07 items",
+    count: "01 · 07",
     accent: "var(--primary)",
     tabIcon: MONITOR_ICON,
     peeks: [
@@ -118,7 +120,7 @@ const folders: Folder[] = [
     key: "backend",
     title: "Backend",
     desc: "RESTful APIs, server-side frameworks and data stores.",
-    count: "02 · 08 items",
+    count: "02 · 08",
     accent: "var(--secondary)",
     tabIcon: SERVER_ICON,
     peeks: [
@@ -152,7 +154,7 @@ const folders: Folder[] = [
     key: "tools",
     title: "AI & Tools",
     desc: "AI/NLP tooling plus the everyday workflow toolkit.",
-    count: "03 · 08 items",
+    count: "03 · 08",
     accent: "var(--warning)",
     tabIcon: WRENCH_ICON,
     peeks: [
@@ -207,7 +209,7 @@ function logoClass(base: string, invert?: boolean) {
   return `${base}${invert ? " stack-item-logo--dark-invert" : ""}`;
 }
 
-export default function Skills() {
+export default function Skills({ dict }: { dict: Dict }) {
   // Which folder is fanned out (null = all closed). The middle slot keeps its raised offset on desktop.
   const [open, setOpen] = useState<number | null>(0);
   const slotClass = (i: number) =>
@@ -220,20 +222,23 @@ export default function Skills() {
       {" "}
       <div className="portfolio-container">
         {" "}
-        <div className="">
+        <Stagger>
           {" "}
-          <div className="portfolio-section-heading">
-            {" "}
-            <span className="portfolio-eyebrow">Tech Arsenal</span>{" "}
-            <h2 className="portfolio-section-title">Skills</h2>{" "}
-            <p className="portfolio-section-description">
+          <Reveal>
+            <div className="portfolio-section-heading">
               {" "}
-              Select any folder to fan out the frameworks, languages, and tools
-              behind my builds.{" "}
-            </p>{" "}
-          </div>{" "}
-        </div>
-        <div className="sfolder-stage">
+              <span className="portfolio-eyebrow">{dict.skills.eyebrow}</span>{" "}
+              <h2 className="portfolio-section-title">{dict.skills.title}</h2>{" "}
+              <p className="portfolio-section-description">
+                {" "}
+                {dict.skills.description}{" "}
+              </p>{" "}
+            </div>
+          </Reveal>{" "}
+        </Stagger>
+        <Stagger>
+          <Reveal>
+            <div className="sfolder-stage">
           {folders.map((f, i) => (
             <div
               key={f.key}
@@ -286,7 +291,7 @@ export default function Skills() {
                     className="sfolder-cloud"
                     aria-hidden={open !== i}
                     role="region"
-                    aria-label={f.title}
+                    aria-label={dict.skills.folders[f.key].title}
                   >
                     {" "}
                     {rowsOf(f.pills).map((row, r) => (
@@ -354,14 +359,22 @@ export default function Skills() {
                         <span className="sfolder-tab-icon" aria-hidden="true">
                           {f.tabIcon}
                         </span>
-                        <span className="sfolder-tab-title">{f.title}</span>
+                        <span className="sfolder-tab-title">
+                          {dict.skills.folders[f.key].title}
+                        </span>
                       </span>
                       <span className="sfolder-body">
-                        <span className="sfolder-desc">{f.desc}</span>
+                        <span className="sfolder-desc">
+                          {dict.skills.folders[f.key].desc}
+                        </span>
                         <span className="sfolder-meta">
-                          <span className="sfolder-count">{f.count}</span>
+                          <span className="sfolder-count">
+                            {f.count} {dict.skills.itemsWord}
+                          </span>
                           <span className="sfolder-action">
-                            <span>{open === i ? "Close" : "Open"}</span>
+                            <span>
+                              {open === i ? dict.skills.close : dict.skills.open}
+                            </span>
                             <svg
                               xmlns="http://www.w3.org/2000/svg"
                               width="14"
@@ -388,7 +401,9 @@ export default function Skills() {
               </div>{" "}
             </div>
           ))}
-        </div>{" "}
+        </div>
+          </Reveal>
+        </Stagger>{" "}
       </div>{" "}
     </section>
   );

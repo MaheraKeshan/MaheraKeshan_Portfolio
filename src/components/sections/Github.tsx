@@ -1,7 +1,9 @@
 "use client";
 
 import { useEffect, useMemo, useState } from "react";
+import { Reveal, Stagger } from "@/components/anim";
 import { api, site } from "@/data/site";
+import type { Dict } from "@/data/i18n";
 
 type Day = { date: string; count: number; level: 0 | 1 | 2 | 3 | 4 };
 type Payload = { total: Record<string, number>; contributions: Day[] };
@@ -34,7 +36,7 @@ function toWeeks(days: Day[]): (Day | null)[][] {
   return weeks;
 }
 
-export default function Github() {
+export default function Github({ dict }: { dict: Dict }) {
   const now = new Date().getFullYear();
   const years = [THIS_YEAR, String(now - 1), String(now - 2), String(now - 3)];
   const [year, setYear] = useState(THIS_YEAR);
@@ -100,24 +102,30 @@ export default function Github() {
       className="gh-section scroll-mt-28 relative z-10 py-16 md:py-24"
     >
       <div className="portfolio-container">
-        <div className="portfolio-section-heading mb-10 md:mb-12">
-          <span className="portfolio-eyebrow">Open Source & Code</span>
-          <h2 className="portfolio-section-title">GitHub Activity</h2>
-        </div>
-
-        <div className="gh-card">
+        <Stagger>
+          <Reveal>
+            <div className="portfolio-section-heading mb-10 md:mb-12">
+              <span className="portfolio-eyebrow">{dict.github.eyebrow}</span>
+              <h2 className="portfolio-section-title">{dict.github.title}</h2>
+            </div>
+          </Reveal>
+          <Reveal>
+            <div className="gh-card">
           <div className="gh-card-head">
             <div className="gh-card-title-group">
               <h3 className="gh-card-title">
                 {year === THIS_YEAR
-                  ? "Contributions this year"
-                  : `Contributions in ${year}`}
+                  ? dict.github.contributionsThisYear
+                  : dict.github.contributionsIn.replace("{year}", year)}
               </h3>
               <a
                 href={`https://github.com/${site.github}`}
                 target="_blank"
                 rel="noreferrer"
-                aria-label={`Open @${site.github} on GitHub`}
+                aria-label={dict.github.openProfileAria.replace(
+                  "{user}",
+                  site.github,
+                )}
                 className="gh-handle"
               >
                 <span dir="ltr">@{site.github}</span>
@@ -143,7 +151,7 @@ export default function Github() {
               <span className="gh-total-num">
                 {total == null ? "—" : total.toLocaleString("en-US")}
               </span>
-              <span className="gh-total-label">contributions</span>
+              <span className="gh-total-label">{dict.github.contributions}</span>
             </div>
           </div>
 
@@ -168,7 +176,7 @@ export default function Github() {
               <div
                 className="gh-grid"
                 role="grid"
-                aria-label="Contributions this year"
+                aria-label={dict.github.gridAria}
               >
                 {weeks.length === 0 && !failed
                   ? Array.from({ length: 53 }, (_, c) => (
@@ -210,7 +218,7 @@ export default function Github() {
           </div>
           {failed && (
             <p className="gh-total-label" role="status">
-              Couldn’t load contribution data right now.
+              {dict.github.failed}
             </p>
           )}
 
@@ -226,21 +234,23 @@ export default function Github() {
                   }
                   onClick={() => setYear(y)}
                 >
-                  {y === THIS_YEAR ? "This year" : y}
+                  {y === THIS_YEAR ? dict.github.thisYear : y}
                 </button>
               ))}
             </div>
             <div className="gh-foot-right">
               <div className="gh-legend" aria-hidden="true">
-                <span className="gh-legend-label">Less</span>
+                <span className="gh-legend-label">{dict.github.less}</span>
                 {[0, 1, 2, 3, 4].map((l) => (
                   <span key={l} className="gh-legend-sq" data-level={l} />
                 ))}
-                <span className="gh-legend-label">More</span>
+                <span className="gh-legend-label">{dict.github.more}</span>
               </div>
             </div>
           </div>
         </div>
+          </Reveal>
+        </Stagger>
       </div>
     </section>
   );

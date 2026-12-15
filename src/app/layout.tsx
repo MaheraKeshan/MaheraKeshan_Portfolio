@@ -27,7 +27,8 @@ export const viewport: Viewport = {
 };
 
 // Runs before first paint so the saved / system theme is applied without a flash.
-const themeScript = `(function(){try{var t=localStorage.getItem("theme");if(t!=="light"&&t!=="dark"){t=matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light"}document.documentElement.setAttribute("data-theme",t)}catch(e){document.documentElement.setAttribute("data-theme","light")}})();`;
+// Also syncs the document language with the locale segment in the URL (/en, /fr, /es).
+const themeScript = `(function(){try{var t=localStorage.getItem("theme");if(t!=="light"&&t!=="dark"){t=matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light"}document.documentElement.setAttribute("data-theme",t)}catch(e){document.documentElement.setAttribute("data-theme","light")}var l=(location.pathname.split("/")[1]||"");if(l==="fr"||l==="es"){document.documentElement.lang=l}})();`;
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (

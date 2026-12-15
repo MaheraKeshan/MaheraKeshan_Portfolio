@@ -2,12 +2,22 @@
 
 import Link from "next/link";
 import { useCallback, useEffect, useState } from "react";
+import { localeNames, locales, type Dict, type Locale } from "@/data/i18n";
 
 type Theme = "light" | "dark";
 
-export default function Header() {
+export default function Header({
+  dict,
+  locale,
+  onCv = false,
+}: {
+  dict: Dict;
+  locale: Locale;
+  onCv?: boolean;
+}) {
   const [open, setOpen] = useState(false);
   const [theme, setTheme] = useState<Theme>("light");
+  const section = (id: string) => (onCv ? `/${locale}#${id}` : `#${id}`);
 
   useEffect(() => {
     setTheme(
@@ -64,14 +74,18 @@ export default function Header() {
                   focusable="false"
                 >
                   {" "}
-                  <rect width="64" height="64" fill="#101113"></rect>{" "}
-                  <path
-                    fillRule="evenodd"
-                    clipRule="evenodd"
-                    d="M32 13 L10 53 L54 53 Z M32 36 L25 47 L39 47 Z"
-                    fill="#ff7340"
-                  ></path>{" "}
-                  <circle cx="48" cy="16" r="4.5" fill="#f4f1eb"></circle>
+                  <rect width="64" height="64" rx="14" fill="#101113"></rect>{" "}
+                  <g
+                    stroke="#ff5c1a"
+                    strokeWidth="8"
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                    fill="none"
+                  >
+                    <path d="M11 46 V22 L20 35 L29 22 V46"></path>
+                    <path d="M38 22 V46 M38 34 L48 22 M38 34 L48 46"></path>
+                  </g>{" "}
+                  <circle cx="55.5" cy="13" r="3.5" fill="#f4f1eb"></circle>
                 </svg>
               </span>
             </Link>{" "}
@@ -84,8 +98,8 @@ export default function Header() {
                   aria-expanded="false"
                   aria-haspopup="menu"
                   aria-controls="_R_15f6ivb_-lang-menu"
-                  aria-label="Choose language: English"
-                  title="Choose language"
+                  aria-label={`${dict.nav.chooseLanguage}: ${localeNames[locale]}`}
+                  title={dict.nav.chooseLanguage}
                   className="fom-quick-lang-btn"
                 >
                   {" "}
@@ -108,10 +122,10 @@ export default function Header() {
                     <path d="M2 12h20"></path>
                   </svg>
                   <span className="fom-quick-lang-short" aria-hidden="true">
-                    EN
+                    {locale.toUpperCase()}
                   </span>
                   <span className="fom-quick-lang-name" dir="ltr">
-                    English
+                    {localeNames[locale]}
                   </span>
                   <svg
                     xmlns="http://www.w3.org/2000/svg"
@@ -136,12 +150,12 @@ export default function Header() {
                 className="fom-toggler"
                 aria-expanded={open}
                 aria-controls="_R_15f6ivb_"
-                aria-label={open ? "Close menu" : "Open menu"}
+                aria-label={open ? dict.nav.closeMenu : dict.nav.menu}
                 onClick={() => setOpen((v) => !v)}
               >
                 {" "}
                 <span className="fom-toggler-label" aria-hidden="true">
-                  Menu
+                  {dict.nav.menu}
                 </span>
                 <span className="fom-toggler-icon" aria-hidden="true">
                   <span className="fom-toggler-bar"></span>
@@ -194,8 +208,8 @@ export default function Header() {
                     {" "}
                     <h2 id="_R_15f6ivb_-primary" className="fom-group-title">
                       {" "}
-                      Main{" "}
-                    </h2>{" "}
+                      {dict.nav.main}{" "}
+                    </h2>
                     <ul className="fom-list">
                       {" "}
                       <li>
@@ -203,41 +217,41 @@ export default function Header() {
                         <Link
                           aria-current="location"
                           className="fom-link fom-link-active"
-                          href="/en"
+                          href={`/${locale}`}
                         >
-                          <span>Home</span>
+                          <span>{dict.nav.home}</span>
                         </Link>{" "}
-                      </li>{" "}
+                      </li>
                       <li>
                         {" "}
-                        <a href="#projects" className="fom-link">
-                          <span>Work</span>
+                        <a href={section("projects")} className="fom-link">
+                          <span>{dict.nav.work}</span>
                         </a>{" "}
-                      </li>{" "}
+                      </li>
                       <li>
                         {" "}
-                        <a href="#services" className="fom-link">
-                          <span>Services</span>
+                        <a href={section("services")} className="fom-link">
+                          <span>{dict.nav.services}</span>
                         </a>{" "}
-                      </li>{" "}
+                      </li>
                       <li>
                         {" "}
-                        <a href="#about" className="fom-link">
-                          <span>About</span>
+                        <a href={section("about")} className="fom-link">
+                          <span>{dict.nav.about}</span>
                         </a>{" "}
-                      </li>{" "}
+                      </li>
                       <li>
                         {" "}
-                        <a href="#skills" className="fom-link">
-                          <span>Skills</span>
+                        <a href={section("skills")} className="fom-link">
+                          <span>{dict.nav.skills}</span>
                         </a>{" "}
-                      </li>{" "}
+                      </li>
                       <li>
                         {" "}
-                        <a href="#contact" className="fom-link">
-                          <span>Contact Me</span>
+                        <a href={section("contact")} className="fom-link">
+                          <span>{dict.nav.contact}</span>
                         </a>{" "}
-                      </li>{" "}
+                      </li>
                     </ul>{" "}
                   </section>{" "}
                   <section
@@ -247,24 +261,24 @@ export default function Header() {
                     {" "}
                     <h2 id="_R_15f6ivb_-secondary" className="fom-group-title">
                       {" "}
-                      More{" "}
-                    </h2>{" "}
+                      {dict.nav.more}{" "}
+                    </h2>
                     <ul className="fom-list">
                       {" "}
                       <li>
                         {" "}
-                        <Link className="fom-link" href="/en/cv">
-                          <span>CV / Resume</span>
+                        <Link className="fom-link" href={`/${locale}/cv`}>
+                          <span>{dict.nav.cv}</span>
                         </Link>{" "}
                       </li>{" "}
                       <li>
                         {" "}
                         <a
                           href="mailto:mahera.keshan0@gmail.com"
-                          aria-label="Email Mahera Keshan"
+                          aria-label={dict.nav.emailAria}
                           className="fom-link"
                         >
-                          <span>Email me</span>
+                          <span>{dict.nav.emailMe}</span>
                         </a>{" "}
                       </li>{" "}
                     </ul>{" "}
@@ -276,7 +290,7 @@ export default function Header() {
                     {" "}
                     <h2 id="_R_15f6ivb_-social" className="fom-group-title">
                       {" "}
-                      Social{" "}
+                      {dict.nav.social}{" "}
                     </h2>{" "}
                     <ul className="fom-list">
                       {" "}
@@ -288,7 +302,7 @@ export default function Header() {
                           rel="noreferrer"
                           className="fom-link"
                         >
-                          <span>GitHub</span>
+                          <span>{dict.nav.github}</span>
                         </a>{" "}
                       </li>{" "}
                       <li>
@@ -299,7 +313,7 @@ export default function Header() {
                           rel="noreferrer"
                           className="fom-link"
                         >
-                          <span>LinkedIn</span>
+                          <span>{dict.nav.linkedin}</span>
                         </a>{" "}
                       </li>{" "}
                       <li>
@@ -308,7 +322,7 @@ export default function Header() {
                           href="mailto:mahera.keshan0@gmail.com"
                           className="fom-link"
                         >
-                          <span>Email</span>
+                          <span>{dict.nav.email}</span>
                         </a>{" "}
                       </li>{" "}
                     </ul>{" "}
@@ -320,7 +334,7 @@ export default function Header() {
                     {" "}
                     <h2 id="_R_15f6ivb_-prefs" className="fom-group-title">
                       {" "}
-                      Preferences{" "}
+                      {dict.nav.preferences}{" "}
                     </h2>{" "}
                     <div
                       className="fom-prefs-stack"
@@ -329,8 +343,8 @@ export default function Header() {
                       {" "}
                       <button
                         type="button"
-                        aria-label="Toggle color theme"
-                        title="Toggle color theme"
+                        aria-label={dict.nav.toggleTheme}
+                        title={dict.nav.toggleTheme}
                         className="fom-pref-btn"
                         onClick={toggleTheme}
                       >
@@ -357,100 +371,57 @@ export default function Header() {
                           <path d="m6.34 17.66-1.41 1.41"></path>{" "}
                           <path d="m19.07 4.93-1.41 1.41"></path>
                         </svg>
-                        <span>{theme === "dark" ? "Dark" : "Light"}</span>{" "}
+                        <span>
+                          {theme === "dark" ? dict.nav.dark : dict.nav.light}
+                        </span>{" "}
                       </button>{" "}
                       <div
                         className="fom-lang-grid"
                         role="group"
-                        aria-label="Choose language"
+                        aria-label={dict.nav.chooseLanguage}
                       >
                         {" "}
-                        <button
-                          type="button"
-                          aria-current="true"
-                          aria-label="English"
-                          title="English"
-                          className="fom-lang-card is-active"
-                        >
-                          {" "}
-                          <span
-                            className="fom-lang-card-top"
-                            aria-hidden="true"
+                        {locales.map((loc) => (
+                          <a
+                            key={loc}
+                            href={onCv ? `/${loc}/cv` : `/${loc}`}
+                            aria-current={loc === locale ? "true" : undefined}
+                            aria-label={localeNames[loc]}
+                            title={localeNames[loc]}
+                            className={`fom-lang-card${loc === locale ? " is-active" : ""}`}
                           >
-                            <span className="fom-lang-card-code">EN</span>
-                            <svg
-                              xmlns="http://www.w3.org/2000/svg"
-                              width="14"
-                              height="14"
-                              viewBox="0 0 24 24"
-                              fill="none"
-                              stroke="currentColor"
-                              strokeWidth="2"
-                              strokeLinecap="round"
-                              strokeLinejoin="round"
-                              className="lucide lucide-check fom-lang-card-check"
+                            {" "}
+                            <span
+                              className="fom-lang-card-top"
                               aria-hidden="true"
                             >
-                              {" "}
-                              <path d="M20 6 9 17l-5-5"></path>
-                            </svg>
-                          </span>
-                          <span className="fom-lang-card-name" dir="ltr">
-                            English
-                          </span>
-                        </button>
-                        <button
-                          type="button"
-                          aria-label="العربية"
-                          title="العربية"
-                          className="fom-lang-card"
-                        >
-                          {" "}
-                          <span
-                            className="fom-lang-card-top"
-                            aria-hidden="true"
-                          >
-                            <span className="fom-lang-card-code">AR</span>
-                            <span className="fom-lang-card-dir">RTL</span>
-                          </span>
-                          <span className="fom-lang-card-name" dir="rtl">
-                            العربية
-                          </span>
-                        </button>
-                        <button
-                          type="button"
-                          aria-label="हिंदी"
-                          title="हिंदी"
-                          className="fom-lang-card"
-                        >
-                          {" "}
-                          <span
-                            className="fom-lang-card-top"
-                            aria-hidden="true"
-                          >
-                            <span className="fom-lang-card-code">HI</span>
-                          </span>
-                          <span className="fom-lang-card-name" dir="ltr">
-                            हिंदी
-                          </span>
-                        </button>
-                        <button
-                          type="button"
-                          aria-label="Français"
-                          title="Français"
-                          className="fom-lang-card"
-                        >
-                          {" "}
-                          <span
-                            className="fom-lang-card-top"
-                            aria-hidden="true"
-                          >
-                            <span className="fom-lang-card-code">FR</span>
-                          </span>
-                          <span className="fom-lang-card-name" dir="ltr">
-                            Français
-                          </span>{" "}
-                        </button>{" "}
+                              <span className="fom-lang-card-code">
+                                {loc.toUpperCase()}
+                              </span>
+                              {loc === locale ? (
+                                <svg
+                                  xmlns="http://www.w3.org/2000/svg"
+                                  width="14"
+                                  height="14"
+                                  viewBox="0 0 24 24"
+                                  fill="none"
+                                  stroke="currentColor"
+                                  strokeWidth="2"
+                                  strokeLinecap="round"
+                                  strokeLinejoin="round"
+                                  className="lucide lucide-check fom-lang-card-check"
+                                  aria-hidden="true"
+                                >
+                                  {" "}
+                                  <path d="M20 6 9 17l-5-5"></path>
+                                </svg>
+                              ) : null}
+                            </span>
+                            <span className="fom-lang-card-name" dir="ltr">
+                              {localeNames[loc]}
+                            </span>
+                          </a>
+                        ))}{" "}
                       </div>{" "}
                     </div>{" "}
                 </section>{" "}

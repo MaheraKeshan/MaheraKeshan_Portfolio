@@ -1,62 +1,39 @@
 "use client";
 
 import { useState } from "react";
+import { motion, useReducedMotion } from "motion/react";
+import { EASE, Reveal, Stagger } from "@/components/anim";
+import type { Dict } from "@/data/i18n";
 
 const COUNT = 5;
 
-type Strength = {
-  name: string;
-  initials: string;
-  quote: string;
-  project: string;
-  href: string;
-};
-
-const strengths: Strength[] = [
+// Visuals kept in code; text comes from the dictionary (same order).
+const strengthMeta = [
   {
-    name: "Fast Learner",
     initials: "RS",
-    quote:
-      "Picked up LangChain and the Hugging Face API and shipped two AI-driven features — semantic matchmaking and chatbot-assisted negotiation — inside my final year project timeline.",
-    project: "Re-Source — AI B2B Marketplace",
     href: "https://github.com/MaheraKeshan/Re-Source-AI-Powered-B2B-SaaS-Marketplace-Frontend-",
   },
   {
-    name: "Problem Solving",
     initials: "SB",
-    quote:
-      "Engineered an intent detection engine covering 18 banking intent categories with synonym expansion and confidence scoring, and analyzed time and space complexity across 8 NLP algorithms to tune the pipeline.",
-    project: "Smart Banking Assistant — AI Chatbot",
     href: "https://github.com/MaheraKeshan/Smart-Banking-Assistant-AI-Chatbot",
   },
   {
-    name: "Team Collaboration",
     initials: "UM",
-    quote:
-      "Built the Lecturer Module of UniManage alongside 3 teammates in an agile workflow, delivering 11 lecturer-facing features from course allocation to grading and messaging.",
-    project: "UniManage — Course Management System",
     href: "https://github.com/MaheraKeshan/UniManage-Course-Management-System",
   },
   {
-    name: "Stakeholder Communication",
     initials: "RS",
-    quote:
-      "Ran requirements surveys with Sri Lankan manufacturing businesses and translated their real industrial workflows into product features for the marketplace.",
-    project: "Re-Source — Final Year Project",
     href: "https://github.com/MaheraKeshan/Re-Source-AI-Powered-B2B-SaaS-Marketplace-Frontend-",
   },
   {
-    name: "Highly Flexible",
     initials: "FS",
-    quote:
-      "Comfortable across the whole stack — React frontends, Node.js and Express APIs, MongoDB modelling, PayHere payment webhooks and Dockerized Redis infrastructure.",
-    project: "The Fashion Store — E-commerce",
     href: "https://github.com/MaheraKeshan/the-fashion-store",
   },
 ];
 
-export default function Strengths() {
+export default function Strengths({ dict }: { dict: Dict }) {
   const [active, setActive] = useState(0);
+  const reduced = useReducedMotion();
 
   // Roving keyboard support for the tab deck: arrows / Home / End move, Enter / Space select.
   const onKey = (e: React.KeyboardEvent, i: number) => {
@@ -82,27 +59,33 @@ export default function Strengths() {
     <section
       id="strengths"
       className="tm-section scroll-mt-28 relative z-10"
-      aria-label="Strengths"
+      aria-label={dict.strengths.ariaLabel}
     >
       {" "}
       <div className="portfolio-container">
         {" "}
-        <div className="portfolio-section-heading">
-          {" "}
-          <span className="portfolio-eyebrow">How I Work</span>{" "}
-          <h2 className="portfolio-section-title">
-            {" "}
-            What I bring to every team{" "}
-          </h2>
-        </div>
-        <div className="">
+        <Stagger>
+          <Reveal>
+            <div className="portfolio-section-heading">
+              {" "}
+              <span className="portfolio-eyebrow">
+                {dict.strengths.eyebrow}
+              </span>{" "}
+              <h2 className="portfolio-section-title">
+                {" "}
+                {dict.strengths.title}{" "}
+              </h2>
+            </div>
+          </Reveal>
+          <Reveal>
+            <div className="">
           <div
             role="tablist"
-            aria-label="Strengths"
+            aria-label={dict.strengths.ariaLabel}
             className="tm-deck"
             style={{ "--tm-count": "5" } as React.CSSProperties}
           >
-            {strengths.map((s, i) => (
+            {dict.strengths.items.map((s, i) => (
               <div
                 key={s.name + i}
                 role="tab"
@@ -130,7 +113,7 @@ export default function Strengths() {
                   </span>
                   <span className="tm-pill-avatar">
                     <span className="tm-avatar-fallback" aria-hidden="true">
-                      {s.initials}
+                      {strengthMeta[i].initials}
                     </span>
                   </span>{" "}
                 </div>{" "}
@@ -177,10 +160,21 @@ export default function Strengths() {
                       </div>{" "}
                       <div className="tm-card-bottom">
                         {" "}
-                        <div
+                        <motion.div
                           className="tm-card-divider"
-                          style={{ transformOrigin: "0% 50%", transform: "none" }}
-                        ></div>{" "}
+                          initial={false}
+                          animate={{ scaleX: active === i ? 1 : 0 }}
+                          transition={
+                            reduced
+                              ? { duration: 0.01 }
+                              : {
+                                  duration: active === i ? 0.46 : 0.15,
+                                  delay: active === i ? 0.08 : 0,
+                                  ease: EASE,
+                                }
+                          }
+                          style={{ transformOrigin: "0% 50%" }}
+                        ></motion.div>{" "}
                         <div className="tm-card-footer">
                           {" "}
                           <div className="tm-card-author">
@@ -190,7 +184,7 @@ export default function Strengths() {
                                 className="tm-avatar-fallback"
                                 aria-hidden="true"
                               >
-                                {s.initials}
+                                {strengthMeta[i].initials}
                               </span>
                             </span>{" "}
                             <div className="tm-card-author-meta">
@@ -199,16 +193,16 @@ export default function Strengths() {
                                 {s.project}
                               </span>
                               <span className="tm-card-author-role">
-                                <span>Proven in</span>
+                                <span>{dict.strengths.provenIn}</span>
                                 <span aria-hidden="true"> · </span>
                                 <a
                                   tabIndex={0}
                                   className="tm-card-project-link"
-                                  href={s.href}
+                                  href={strengthMeta[i].href}
                                   target="_blank"
                                   rel="noreferrer"
                                 >
-                                  <span>View project</span>
+                                  <span>{dict.strengths.viewProject}</span>
                                   <svg
                                     xmlns="http://www.w3.org/2000/svg"
                                     width="12"
@@ -239,6 +233,8 @@ export default function Strengths() {
             ))}
           </div>
         </div>
+          </Reveal>
+        </Stagger>
       </div>
     </section>
   );

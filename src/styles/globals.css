@@ -3920,8 +3920,8 @@
   .whitespace-pre-wrap {
     white-space: pre-wrap;
   }
-  .text-\[\#34d399\] {
-    color: #34d399;
+  .text-\[\#22e8a0\] {
+    color: #22e8a0;
   }
   .text-\[\#444\] {
     color: #444;
@@ -6847,19 +6847,19 @@
   --surface: #13161b;
   --foreground: #f2f3f5;
   --foreground-soft: #f2f3f5ad;
-  --primary: #ff6b2c;
-  --primary-strong: #ff8e5c;
+  --primary: #ff5c1a;
+  --primary-strong: #ff9a5c;
   --primary-foreground: #190903;
-  --primary-glow: #ff6b2c29;
-  --secondary: #34d399;
+  --primary-glow: #ff5c1a3d;
+  --secondary: #22e8a0;
   --secondary-foreground: #052e22;
-  --accent: #ff6b2c;
+  --accent: #ff5c1a;
   --accent-foreground: #190903;
-  --success: #34d399;
+  --success: #22e8a0;
   --success-foreground: #ecfdf5;
-  --warning: #f5b52e;
+  --warning: #ffc233;
   --warning-foreground: #1f1300;
-  --danger: #f4506b;
+  --danger: #ff4d6d;
   --danger-foreground: #fff1f3;
   --card: #13161b;
   --card-bg: #13161b;
@@ -6871,7 +6871,7 @@
   --border: #f2f3f51f;
   --border-strong: #f2f3f538;
   --input: #f2f3f524;
-  --ring: #ff6b2c;
+  --ring: #ff5c1a;
   --muted: #9ba1ad;
   --muted-foreground: #9ba1ad;
   --muted-soft: #9ba1ad8f;
@@ -6885,38 +6885,38 @@
   --scrollbar-thumb-hover: #3a404d;
   --shadow-color: #00000094;
   --footer-bg: #f2f3f505;
-  --chart-1: #ff6b2c;
-  --chart-2: #34d399;
-  --chart-3: #ff8e5c;
-  --chart-4: #f4506b;
-  --chart-5: #f5b52e;
+  --chart-1: #ff5c1a;
+  --chart-2: #22e8a0;
+  --chart-3: #ff9a5c;
+  --chart-4: #ff4d6d;
+  --chart-5: #ffc233;
   --sidebar: #13161b;
   --sidebar-foreground: #f2f3f5;
-  --sidebar-primary: #ff6b2c;
+  --sidebar-primary: #ff5c1a;
   --sidebar-primary-foreground: #190903;
   --sidebar-accent: #f2f3f512;
   --sidebar-accent-foreground: #f2f3f5;
   --sidebar-border: #f2f3f51f;
-  --sidebar-ring: #ff6b2c;
+  --sidebar-ring: #ff5c1a;
 }
 [data-theme="light"] {
   --background: #f6f6f3;
   --surface: #fff;
   --foreground: #111317;
   --foreground-soft: #111317ad;
-  --primary: #e25319;
-  --primary-strong: #b83a09;
+  --primary: #f4530f;
+  --primary-strong: #d14402;
   --primary-foreground: #fff;
-  --primary-glow: #e2531926;
-  --secondary: #059669;
+  --primary-glow: #f4530f33;
+  --secondary: #00a06b;
   --secondary-foreground: #fff;
-  --accent: #e25319;
+  --accent: #f4530f;
   --accent-foreground: #fff;
-  --success: #059669;
+  --success: #00a06b;
   --success-foreground: #ecfdf5;
-  --warning: #c77f0a;
+  --warning: #e08c00;
   --warning-foreground: #fffbeb;
-  --danger: #d63a56;
+  --danger: #e5194b;
   --danger-foreground: #fff1f3;
   --card: #fff;
   --card-bg: #fff;
@@ -6928,7 +6928,7 @@
   --border: #1113171c;
   --border-strong: #11131733;
   --input: #1113171f;
-  --ring: #e25319;
+  --ring: #f4530f;
   --muted: #52555e;
   --muted-foreground: #52555e;
   --muted-soft: #52555e9e;
@@ -6942,19 +6942,19 @@
   --scrollbar-thumb-hover: #9fa199;
   --shadow-color: #1113171a;
   --footer-bg: #ffffffa6;
-  --chart-1: #e25319;
-  --chart-2: #059669;
-  --chart-3: #b83a09;
-  --chart-4: #d63a56;
-  --chart-5: #c77f0a;
+  --chart-1: #f4530f;
+  --chart-2: #00a06b;
+  --chart-3: #d14402;
+  --chart-4: #e5194b;
+  --chart-5: #e08c00;
   --sidebar: #fff;
   --sidebar-foreground: #111317;
-  --sidebar-primary: #e25319;
+  --sidebar-primary: #f4530f;
   --sidebar-primary-foreground: #fff;
   --sidebar-accent: #1113170d;
   --sidebar-accent-foreground: #111317;
   --sidebar-border: #1113171c;
-  --sidebar-ring: #e25319;
+  --sidebar-ring: #f4530f;
 }
 .rounded-sm,
 .rounded-md,
@@ -11125,54 +11125,54 @@ p {
 }
 :root,
 [data-theme="dark"] {
-  --tm-bg-0: #ff6b2c;
+  --tm-bg-0: #ff5c1a;
   --tm-ink-0: #160802;
   --tm-accent-0: #160802;
-  --tm-border-0: #ff8e5c73;
+  --tm-border-0: #ff9a5c73;
   --tm-avatar-0: #16080224;
   --tm-bg-1: #f4efe8;
   --tm-ink-1: #111317;
-  --tm-accent-1: #e25319;
+  --tm-accent-1: #f4530f;
   --tm-border-1: #f4efe866;
   --tm-avatar-1: #1113171a;
   --tm-bg-2: #2a160e;
   --tm-ink-2: #fff3ec;
-  --tm-accent-2: #ff8e5c;
-  --tm-border-2: #ff6b2c61;
-  --tm-avatar-2: #ff8e5c29;
+  --tm-accent-2: #ff9a5c;
+  --tm-border-2: #ff5c1a61;
+  --tm-avatar-2: #ff9a5c29;
   --tm-bg-3: #ff9d70;
   --tm-ink-3: #1a0a03;
   --tm-accent-3: #1a0a03;
   --tm-border-3: #ffb49173;
   --tm-avatar-3: #1a0a031f;
-  --tm-bg-4: #b83a09;
+  --tm-bg-4: #d14402;
   --tm-ink-4: #fff6f0;
   --tm-accent-4: #ffd4bf;
-  --tm-border-4: #ff8e5c59;
+  --tm-border-4: #ff9a5c59;
   --tm-avatar-4: #fff6f029;
 }
 [data-theme="light"] {
-  --tm-bg-0: #e25319;
+  --tm-bg-0: #f4530f;
   --tm-ink-0: #fff;
   --tm-accent-0: #fff;
-  --tm-border-0: #b83a0959;
+  --tm-border-0: #d1440259;
   --tm-avatar-0: #ffffff2e;
   --tm-bg-1: #161920;
   --tm-ink-1: #f2f3f5;
-  --tm-accent-1: #ff6b2c;
+  --tm-accent-1: #ff5c1a;
   --tm-border-1: #16192040;
-  --tm-avatar-1: #ff6b2c29;
+  --tm-avatar-1: #ff5c1a3d;
   --tm-bg-2: #fde8dc;
   --tm-ink-2: #230f06;
-  --tm-accent-2: #b83a09;
-  --tm-border-2: #e253193d;
-  --tm-avatar-2: #b83a091f;
+  --tm-accent-2: #d14402;
+  --tm-border-2: #f4530f3d;
+  --tm-avatar-2: #d144021f;
   --tm-bg-3: #ff9d70;
   --tm-ink-3: #1a0a03;
   --tm-accent-3: #1a0a03;
-  --tm-border-3: #e2531947;
+  --tm-border-3: #f4530f47;
   --tm-avatar-3: #1a0a031f;
-  --tm-bg-4: #b83a09;
+  --tm-bg-4: #d14402;
   --tm-ink-4: #fff6f0;
   --tm-accent-4: #ffd4bf;
   --tm-border-4: #912a0559;
@@ -11231,7 +11231,7 @@ p {
   overflow: hidden;
 }
 .tm-card:not(.is-active):hover {
-  box-shadow: 0 12px 28px -14px #ff6b2c59;
+  box-shadow: 0 12px 28px -14px #ff5c1a59;
 }
 .tm-card.is-active {
   box-shadow: 0 24px 56px -26px var(--shadow-color);
@@ -14419,5 +14419,105 @@ html[lang="hi"] .nudge-footer-heading {
 @media (max-width: 639px) {
   .nudge-footer-stage {
     aspect-ratio: 2.45;
+  }
+}
+
+/* ===== Vibrant hover highlights for buttons and interactive rows ===== */
+/* Hover effects only on devices with a real pointer — prevents sticky hover on iOS/Android. */
+@media (hover: hover) and (pointer: fine) {
+  a.bg-primary:hover {
+    background-color: var(--primary-strong);
+    box-shadow:
+      0 16px 36px -8px color-mix(in srgb, var(--primary) 60%, transparent),
+      0 0 24px var(--primary-glow);
+    transform: translateY(-2px);
+  }
+  a.bg-foreground\/5:hover {
+    background-color: var(--primary-glow);
+    border-color: var(--primary);
+    color: var(--primary-strong);
+    box-shadow: 0 12px 30px -10px var(--primary-glow);
+    transform: translateY(-2px);
+  }
+  .portfolio-link:hover {
+    color: var(--primary-strong);
+  }
+  .service-row:hover {
+    box-shadow: 0 14px 34px -16px var(--primary-glow);
+  }
+  .service-row:hover .service-title,
+  .service-row:hover .service-arrow {
+    color: var(--primary-strong);
+  }
+  .nudge-footer-btn:hover {
+    background-color: var(--primary);
+    box-shadow: 0 12px 28px -8px var(--primary-glow);
+    transform: translateY(-2px);
+  }
+  .fom-link:hover {
+    color: var(--primary-strong);
+  }
+  .fom-pref-btn:hover,
+  .fom-quick-lang-btn:hover,
+  .fom-toggler:hover {
+    background-color: var(--primary-glow);
+    color: var(--primary-strong);
+  }
+  .gh-year-btn:hover {
+    border-color: var(--primary);
+    color: var(--primary-strong);
+  }
+  .tm-card-project-link:hover {
+    color: var(--primary-strong);
+  }
+}
+/* Keyboard focus stays highlighted on every device. */
+a.bg-primary:focus-visible {
+  background-color: var(--primary-strong);
+  box-shadow: 0 0 24px var(--primary-glow);
+}
+a.bg-foreground\/5:focus-visible {
+  background-color: var(--primary-glow);
+  border-color: var(--primary);
+  color: var(--primary-strong);
+}
+.portfolio-link:focus-visible,
+.fom-link:focus-visible,
+.tm-card-project-link:focus-visible {
+  color: var(--primary-strong);
+}
+.service-row:focus-visible .service-title,
+.service-row:focus-visible .service-arrow {
+  color: var(--primary-strong);
+}
+.nudge-footer-btn:focus-visible {
+  background-color: var(--primary);
+}
+/* Tap feedback on touch screens. */
+a.bg-primary:active {
+  transform: translateY(0) scale(0.98);
+}
+a.bg-foreground\/5:active {
+  transform: translateY(0) scale(0.98);
+}
+
+/* ===== Apple / touch device refinements ===== */
+html {
+  -webkit-text-size-adjust: 100%;
+}
+a,
+button {
+  -webkit-tap-highlight-color: transparent;
+}
+@media (max-width: 767px) {
+  input,
+  textarea,
+  select {
+    font-size: 16px; /* prevents iOS Safari auto-zoom on focus */
+  }
+}
+@supports not (min-height: 1svh) {
+  .min-h-\[86svh\] {
+    min-height: 86vh;
   }
 }

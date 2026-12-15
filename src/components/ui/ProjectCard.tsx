@@ -30,14 +30,15 @@ const ICONS: Record<ProjectIcon, React.ReactNode> = {
 export default function ProjectCard({
   project: p,
   index,
+  text,
 }: {
   project: Project;
   index: number;
+  text: { title: string; category: string; description: string };
 }) {
   return (
-    <div className="project-showcase-item">
-      <a
-        aria-label={p.title}
+    <a
+      aria-label={text.title}
         className="fcard"
         href={p.repo}
         target="_blank"
@@ -125,17 +126,16 @@ export default function ProjectCard({
                     >
                       {ICONS[p.icon]}
                     </svg>
-                    <span>{p.category}</span>
+                    <span>{text.category}</span>
                   </span>
                   <span className="fcard-year">{p.year}</span>
                 </div>
-                <h3 className="fcard-title">{p.title}</h3>
-                <p className="fcard-desc">{p.description}</p>
+                <h3 className="fcard-title">{text.title}</h3>
+                <p className="fcard-desc">{text.description}</p>
               </div>
             </div>
           </div>
         </div>
-      </a>
-    </div>
+    </a>
   );
 }

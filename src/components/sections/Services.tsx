@@ -1,7 +1,9 @@
 import ServiceRow from "@/components/ui/ServiceRow";
-import { services } from "@/data/services";
+import { Reveal, Stagger } from "@/components/anim";
+import { serviceIcons } from "@/data/serviceIcons";
+import type { Dict } from "@/data/i18n";
 
-export default function Services() {
+export default function Services({ dict }: { dict: Dict }) {
   return (
     <section
       id="services"
@@ -14,21 +16,30 @@ export default function Services() {
           {" "}
           <div className="services-intro lg:sticky lg:top-28">
             {" "}
-            <div className="portfolio-section-heading portfolio-section-heading--flush">
+            <Stagger className="portfolio-section-heading portfolio-section-heading--flush">
               {" "}
-              <span className="portfolio-eyebrow">What I Do</span>{" "}
-              <h2 className="portfolio-section-title">
-                {" "}
-                Engineering across the full stack — with AI where it counts{" "}
-              </h2>{" "}
-            </div>{" "}
+              <Reveal>
+                <span className="portfolio-eyebrow">{dict.services.eyebrow}</span>
+              </Reveal>{" "}
+              <Reveal>
+                <h2 className="portfolio-section-title">
+                  {" "}
+                  {dict.services.title}{" "}
+                </h2>
+              </Reveal>{" "}
+            </Stagger>{" "}
           </div>{" "}
-          <div className="services-ledger" role="list">
+          <Stagger className="services-ledger" role="list">
             {" "}
-            {services.map((service, i) => (
-              <ServiceRow key={service.title} service={service} index={i} />
+            {dict.services.items.map((service, i) => (
+              <Reveal key={service.title} role="listitem">
+                <ServiceRow
+                  service={{ ...service, icon: serviceIcons[i] }}
+                  index={i}
+                />
+              </Reveal>
             ))}
-          </div>{" "}
+          </Stagger>{" "}
         </div>{" "}
       </div>{" "}
     </section>

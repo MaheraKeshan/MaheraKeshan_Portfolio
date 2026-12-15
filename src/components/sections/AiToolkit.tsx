@@ -1,3 +1,6 @@
+import { Reveal, Stagger } from "@/components/anim";
+import type { Dict } from "@/data/i18n";
+
 const BRAIN_ICON = (
   <>
     <path d="M12 18V5"></path>
@@ -40,30 +43,13 @@ const SPARKLES_ICON = (
   </>
 );
 
-const toolkit = [
-  {
-    icon: BRAIN_ICON,
-    title: "Intent Detection Engine",
-    desc: "18 banking intent categories with synonym expansion and confidence scoring — powering context-aware conversations across 5 banking domains.",
-  },
-  {
-    icon: LAYERS_ICON,
-    title: "9-Algorithm NLP Pipeline",
-    desc: "Tokenization, stemming, normalization, intent detection and self-learning — each algorithm evaluated with time and space complexity analysis.",
-  },
-  {
-    icon: BOT_ICON,
-    title: "Self-Learning Teach Mode",
-    desc: "Taught answers persist in a SQLite-backed knowledge base, so the assistant keeps learning from users long after deployment.",
-  },
-  {
-    icon: SPARKLES_ICON,
-    title: "LangChain & Hugging Face",
-    desc: "AI-driven product features in production-shaped apps — semantic matchmaking and chatbot-assisted negotiation in the Re-Source marketplace.",
-  },
-];
+const TOOLKIT_ICONS = [BRAIN_ICON, LAYERS_ICON, BOT_ICON, SPARKLES_ICON];
 
-export default function AiToolkit() {
+export default function AiToolkit({ dict }: { dict: Dict }) {
+  const toolkit = dict.aitoolkit.items.map((item, i) => ({
+    ...item,
+    icon: TOOLKIT_ICONS[i],
+  }));
   return (
     <section
       id="ai-toolkit"
@@ -73,26 +59,30 @@ export default function AiToolkit() {
       {" "}
       <div className="portfolio-container">
         {" "}
-        <div className="portfolio-section-heading mb-8 md:mb-10">
+        <Stagger className="portfolio-section-heading mb-8 md:mb-10">
           {" "}
-          <span className="portfolio-eyebrow">AI & NLP Toolkit</span>{" "}
-          <h2 className="portfolio-section-title">
-            {" "}
-            How I build AI-powered features{" "}
-          </h2>
-          {" "}
-          <p className="portfolio-section-description">
-            {" "}
-            The techniques behind my chatbots and AI marketplaces — from intent
-            detection to self-learning.{" "}
-          </p>{" "}
-        </div>
-        <div
+          <Reveal>
+            <span className="portfolio-eyebrow">{dict.aitoolkit.eyebrow}</span>
+          </Reveal>{" "}
+          <Reveal>
+            <h2 className="portfolio-section-title">
+              {" "}
+              {dict.aitoolkit.title}{" "}
+            </h2>
+          </Reveal>
+          <Reveal>
+            <p className="portfolio-section-description">
+              {" "}
+              {dict.aitoolkit.description}{" "}
+            </p>
+          </Reveal>{" "}
+        </Stagger>
+        <Stagger
           className="grid grid-cols-1 min-[400px]:grid-cols-2 lg:grid-cols-4 gap-px bg-border border border-border rounded-2xl overflow-hidden"
           role="list"
         >
           {toolkit.map((t) => (
-            <div
+            <Reveal
               key={t.title}
               className="group flex flex-col gap-3 px-5 py-6 min-[400px]:px-6 min-[400px]:py-8 md:px-10 bg-background transition-colors duration-500 hover:bg-card-bg-soft"
               role="listitem"
@@ -120,9 +110,9 @@ export default function AiToolkit() {
               <span className="text-sm leading-relaxed text-muted">
                 {t.desc}
               </span>{" "}
-            </div>
+            </Reveal>
           ))}
-        </div>{" "}
+        </Stagger>{" "}
       </div>{" "}
     </section>
   );

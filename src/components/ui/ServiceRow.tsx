@@ -42,7 +42,7 @@ export default function ServiceRow({
   index: number;
 }) {
   return (
-    <div role="listitem">
+    <div>
       <a
         href="#contact"
         className="service-row group"

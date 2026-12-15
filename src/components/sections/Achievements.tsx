@@ -1,3 +1,6 @@
+import { Reveal, Stagger } from "@/components/anim";
+import type { Dict } from "@/data/i18n";
+
 const ICONS: Record<string, React.ReactNode> = {
   award: (
     <>
@@ -48,8 +51,6 @@ const ICONS: Record<string, React.ReactNode> = {
 
 type Achievement = {
   icon: keyof typeof ICONS;
-  title: string;
-  desc: string;
   href: string;
   external: boolean;
 };
@@ -57,49 +58,37 @@ type Achievement = {
 const achievements: Achievement[] = [
   {
     icon: "award",
-    title: "Final Year Project — Re-Source",
-    desc: "A multi-tenant AI-powered B2B SaaS marketplace built on the MERN stack, validated through stakeholder surveys with Sri Lankan manufacturing businesses and backed by 6 test suites.",
     href: "https://github.com/MaheraKeshan/Re-Source-AI-Powered-B2B-SaaS-Marketplace-Frontend-",
     external: true,
   },
   {
     icon: "layers",
-    title: "64-Test Suite with CI",
-    desc: "The Sampath Food City sales analysis system streams million-row CSV files through Factory, Singleton and Command patterns — proven by a 64-test pytest suite wired into continuous integration.",
     href: "https://github.com/MaheraKeshan/sampath-food-city-sales-analysis",
     external: true,
   },
   {
     icon: "brain",
-    title: "NLP Algorithm Analysis",
-    desc: "Compared time and space complexity across 8 NLP algorithms before engineering the 18-category intent detection engine behind the Smart Banking Assistant.",
     href: "https://github.com/MaheraKeshan/Smart-Banking-Assistant-AI-Chatbot",
     external: true,
   },
   {
     icon: "shield",
-    title: "Security by Default",
-    desc: "Role-based access control, password encryption, SQL-injection and XSS input validation, and payment webhook verification across UniManage and The Fashion Store.",
     href: "https://github.com/MaheraKeshan/the-fashion-store",
     external: true,
   },
   {
     icon: "globe",
-    title: "Multilingual Platform Delivery",
-    desc: "FloodReady serves English, Sinhala and Tamil with moderated, audit-logged community reporting — built with MERN, TypeScript and Leaflet.",
     href: "https://github.com/MaheraKeshan/FloodReady---Community-disaster-reporting",
     external: true,
   },
   {
     icon: "cap",
-    title: "Second Class Upper Division",
-    desc: "BSc (Hons) Software Engineering (Top-Up) at London Metropolitan University — graduated Sep 2026, after a Pearson BTEC Level 5 HND in Computing.",
     href: "/en/cv",
     external: false,
   },
 ];
 
-export default function Achievements() {
+export default function Achievements({ dict }: { dict: Dict }) {
   return (
     <section
       id="achievements"
@@ -112,70 +101,79 @@ export default function Achievements() {
           {" "}
           <div className="services-intro lg:sticky lg:top-28">
             {" "}
-            <div className="portfolio-section-heading portfolio-section-heading--flush">
+            <Stagger className="portfolio-section-heading portfolio-section-heading--flush">
               {" "}
-              <span className="portfolio-eyebrow">
-                Coursework & Achievements
-              </span>{" "}
-              <h2 className="portfolio-section-title">
-                {" "}
-                Standout work from my degree{" "}
-              </h2>
-            </div>{" "}
+              <Reveal>
+                <span className="portfolio-eyebrow">
+                  {dict.achievements.eyebrow}
+                </span>
+              </Reveal>{" "}
+              <Reveal>
+                <h2 className="portfolio-section-title">
+                  {" "}
+                  {dict.achievements.title}{" "}
+                </h2>
+              </Reveal>{" "}
+            </Stagger>{" "}
           </div>{" "}
-          <div className="services-ledger" role="list">
-            {achievements.map((a, i) => (
-              <div key={a.title} role="listitem">
-                <a
-                  href={a.href}
-                  {...(a.external ? { target: "_blank", rel: "noreferrer" } : {})}
-                  className="service-row group"
-                  aria-label={`${a.title} — open`}
-                >
-                  <span className="service-numeral" aria-hidden="true">
-                    {String(i + 1).padStart(2, "0")}
-                  </span>
-                  <span className="service-body">
-                    <span className="service-title-row">
-                      <svg
-                        xmlns="http://www.w3.org/2000/svg"
-                        width="18"
-                        height="18"
-                        viewBox="0 0 24 24"
-                        fill="none"
-                        stroke="currentColor"
-                        strokeWidth="2"
-                        strokeLinecap="round"
-                        strokeLinejoin="round"
-                        className="service-icon"
-                        aria-hidden="true"
-                      >
-                        {ICONS[a.icon]}
-                      </svg>
-                      <h3 className="service-title">{a.title}</h3>
-                    </span>
-                    <p className="service-desc">{a.desc}</p>
-                  </span>
-                  <svg
-                    xmlns="http://www.w3.org/2000/svg"
-                    width="18"
-                    height="18"
-                    viewBox="0 0 24 24"
-                    fill="none"
-                    stroke="currentColor"
-                    strokeWidth="2"
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                    className="service-arrow"
-                    aria-hidden="true"
+          <Stagger className="services-ledger" role="list">
+            {achievements.map((a, i) => {
+              const text = dict.achievements.items[i];
+              return (
+                <Reveal key={text.title} role="listitem">
+                  <a
+                    href={a.href}
+                    {...(a.external
+                      ? { target: "_blank", rel: "noreferrer" }
+                      : {})}
+                    className="service-row group"
+                    aria-label={`${text.title} — ${dict.achievements.open}`}
                   >
-                    <path d="M7 7h10v10" />
-                    <path d="M7 17 17 7" />
-                  </svg>
-                </a>
-              </div>
-            ))}
-          </div>
+                    <span className="service-numeral" aria-hidden="true">
+                      {String(i + 1).padStart(2, "0")}
+                    </span>
+                    <span className="service-body">
+                      <span className="service-title-row">
+                        <svg
+                          xmlns="http://www.w3.org/2000/svg"
+                          width="18"
+                          height="18"
+                          viewBox="0 0 24 24"
+                          fill="none"
+                          stroke="currentColor"
+                          strokeWidth="2"
+                          strokeLinecap="round"
+                          strokeLinejoin="round"
+                          className="service-icon"
+                          aria-hidden="true"
+                        >
+                          {ICONS[a.icon]}
+                        </svg>
+                        <h3 className="service-title">{text.title}</h3>
+                      </span>
+                      <p className="service-desc">{text.desc}</p>
+                    </span>
+                    <svg
+                      xmlns="http://www.w3.org/2000/svg"
+                      width="18"
+                      height="18"
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      strokeWidth="2"
+                      strokeLinecap="round"
+                      strokeLinejoin="round"
+                      className="service-arrow"
+                      aria-hidden="true"
+                    >
+                      <path d="M7 7h10v10" />
+                      <path d="M7 17 17 7" />
+                    </svg>
+                  </a>
+                </Reveal>
+              );
+            })}
+          </Stagger>
         </div>
       </div>
     </section>
