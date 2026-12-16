@@ -1,5 +1,31 @@
-node_modules
-.next
+# dependencies
+/node_modules
+
+# next.js build output
+/.next/
+/out/
 next-env.d.ts
 *.tsbuildinfo
-.scratch
+
+# env files (never commit secrets)
+/.env*.local
+
+# logs
+npm-debug.log*
+*.log
+
+# vercel (deploy cache)
+.vercel
+
+# misc
+*.pem
+.DS_Store
+
+# windows junk
+Thumbs.db
+Desktop.ini
+
+# editor
+.vscode/*
+!.vscode/extensions.json
+.idea/

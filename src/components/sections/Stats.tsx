@@ -13,7 +13,7 @@ const STATS = {
 export default function Stats({ dict }: { dict: Dict }) {
   return (
     <section
-      aria-label="Highlights"
+      aria-label={dict.stats.aria}
       className="home-stats-section py-10 md:py-14 border-y border-border"
     >
       {" "}

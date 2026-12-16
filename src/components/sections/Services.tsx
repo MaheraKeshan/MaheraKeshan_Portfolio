@@ -36,6 +36,7 @@ export default function Services({ dict }: { dict: Dict }) {
                 <ServiceRow
                   service={{ ...service, icon: serviceIcons[i] }}
                   index={i}
+                  contactLabel={dict.nav.contact}
                 />
               </Reveal>
             ))}

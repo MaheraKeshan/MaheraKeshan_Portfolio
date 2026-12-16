@@ -37,16 +37,18 @@ const ICONS: Record<ServiceIcon, React.ReactNode> = {
 export default function ServiceRow({
   service: s,
   index,
+  contactLabel,
 }: {
   service: Service;
   index: number;
+  contactLabel: string;
 }) {
   return (
     <div>
       <a
         href="#contact"
         className="service-row group"
-        aria-label={`${s.title} — Contact Me`}
+        aria-label={`${s.title} — ${contactLabel}`}
       >
         <span className="service-numeral" aria-hidden="true">
           {String(index + 1).padStart(2, "0")}

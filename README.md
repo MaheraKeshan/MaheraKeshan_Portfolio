@@ -44,7 +44,10 @@ folders, project cards linking to GitHub repos.
 
 ## Notes
 - Only /en and /en/cv exist. Language switcher buttons are visual only (English content only).
-- Styling is compiled CSS; Tailwind is not configured, so new utility classes won't exist
-  unless you add Tailwind or write CSS.
-- Hero image is a generated illustration (`public/images/hero-illustration.png`) —
-  swap in a real photo by replacing that file.
+- Tailwind CSS v4 is configured (`src/styles/tailwind.css`, `@tailwindcss/turbopack`
+  loader in `next.config.mjs`). Design tokens map to the theme CSS variables in
+  `globals.css`, so utilities like `bg-primary` / `text-muted-soft` follow the theme.
+  New utility classes compile on demand; the existing compiled design CSS takes
+  precedence for legacy classes.
+- Hero image is your real photo at `public/images/hero-portrait.png` —
+  replace that file to update it.

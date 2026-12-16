@@ -198,7 +198,7 @@ export default function Hero({ dict }: { dict: Dict }) {
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
               transition={{ delay: 1.65, duration: 0.9, ease: HERO_EASE }}
-              aria-label="Core stack"
+              aria-label={dict.hero.coreStack}
               className="mt-2 pt-5 border-t border-border/70 flex flex-wrap items-center gap-x-5 gap-y-3"
             >
               {" "}
@@ -313,7 +313,7 @@ export default function Hero({ dict }: { dict: Dict }) {
                   bottom: "0",
                   color: "transparent",
                 }}
-                src="/images/hero-illustration.png"
+                src="/images/hero-portrait.png"
               />{" "}
               <div
                 aria-hidden="true"

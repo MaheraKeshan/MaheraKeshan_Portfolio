@@ -42,7 +42,7 @@ export default function Footer({
         <div className="flex flex-col xl:flex-row xl:items-start xl:justify-between gap-10 xl:gap-16">
           {" "}
           <nav
-            aria-label="Footer navigation"
+            aria-label={dict.nav.footerNav}
             className="grid grid-cols-1 sm:grid-cols-3 gap-8 sm:gap-10 lg:gap-14 flex-1 text-center sm:text-start"
           >
             {" "}

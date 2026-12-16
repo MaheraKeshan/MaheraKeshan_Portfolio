@@ -23,7 +23,7 @@ export default function Home({
   return (
     <div className="min-h-screen bg-background text-foreground font-sans transition-colors duration-300 relative">
       <a href="#main" className="skip-link">
-        Skip to content
+        {dict.nav.skip}
       </a>
       <Header dict={dict} locale={locale} />
       <main id="main" className="relative">

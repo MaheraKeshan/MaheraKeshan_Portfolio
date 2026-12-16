@@ -169,7 +169,7 @@ export default function Header({
           id="_R_15f6ivb_"
           role="dialog"
           aria-modal="true"
-          aria-label="Primary navigation"
+          aria-label={dict.nav.primaryNav}
           aria-hidden={!open}
           className="fom-content"
           onClick={(e) => {
@@ -338,7 +338,7 @@ export default function Header({
                     </h2>{" "}
                     <div
                       className="fom-prefs-stack"
-                      aria-label="Site preferences"
+                      aria-label={dict.nav.sitePreferences}
                     >
                       {" "}
                       <button

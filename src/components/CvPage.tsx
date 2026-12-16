@@ -14,7 +14,7 @@ export default function CvPage({
   return (
     <div className="min-h-screen bg-background text-foreground font-sans transition-colors duration-300 relative">
       <a href="#cv" className="skip-link">
-        Skip to content
+        {dict.nav.skip}
       </a>
       <Header dict={dict} locale={locale} onCv />
       <main id="cv" className="relative">
