@@ -36,13 +36,10 @@ const en = {
     preferences: "Preferences",
     toggleTheme: "Toggle color theme",
     chooseLanguage: "Choose language",
-<<<<<<< HEAD
-=======
     skip: "Skip to content",
     primaryNav: "Primary navigation",
     footerNav: "Footer navigation",
     sitePreferences: "Site preferences",
->>>>>>> 965d327 (Personalize portfolio: CV content, EN/FR/ES i18n, animations, vibrant palette, Tailwind, hero photo✏️)
     light: "Light",
     dark: "Dark",
   },
@@ -50,15 +47,9 @@ const en = {
     availability: "Available for work",
     location: "Full-Stack Developer · Colombo, Sri Lanka",
     line1: "I build full-stack",
-<<<<<<< HEAD
-    line2: "apps with AI inside.",
-    intro:
-      "Software Engineering graduate crafting MERN, Next.js and ASP.NET applications with RESTful APIs, real-time features and AI-powered tools — open to full-stack or AI-focused internships.",
-=======
     line2: "apps people remember.",
     intro:
       "Turning ideas into useful products with clean code, great design, and a focus on real impact.",
->>>>>>> 965d327 (Personalize portfolio: CV content, EN/FR/ES i18n, animations, vibrant palette, Tailwind, hero photo✏️)
     getInTouch: "Get in touch",
     viewProjects: "View Projects",
     viewCv: "View CV",
@@ -124,10 +115,7 @@ const en = {
   },
   stats: {
     projects: { label: "Projects Built", caption: "From e-commerce to AI chatbots" },
-<<<<<<< HEAD
-=======
     aria: "Highlights",
->>>>>>> 965d327 (Personalize portfolio: CV content, EN/FR/ES i18n, animations, vibrant palette, Tailwind, hero photo✏️)
     technologies: {
       label: "Technologies",
       caption: "JS/TS, Python, C#, React, Node & more",
@@ -453,13 +441,10 @@ const fr: Dict = {
     preferences: "Préférences",
     toggleTheme: "Changer le thème",
     chooseLanguage: "Choisir la langue",
-<<<<<<< HEAD
-=======
     skip: "Aller au contenu",
     primaryNav: "Navigation principale",
     footerNav: "Navigation de pied de page",
     sitePreferences: "Préférences du site",
->>>>>>> 965d327 (Personalize portfolio: CV content, EN/FR/ES i18n, animations, vibrant palette, Tailwind, hero photo✏️)
     light: "Clair",
     dark: "Sombre",
   },
@@ -467,15 +452,9 @@ const fr: Dict = {
     availability: "Disponible pour un poste",
     location: "Développeur Full-Stack · Colombo, Sri Lanka",
     line1: "Je construis des apps",
-<<<<<<< HEAD
-    line2: "full-stack avec IA.",
-    intro:
-      "Diplômé en génie logiciel, je conçois des applications MERN, Next.js et ASP.NET avec des API RESTful, des fonctionnalités temps réel et des outils basés sur l'IA — ouvert à un stage full-stack ou orienté IA.",
-=======
     line2: "qui marquent les esprits.",
     intro:
       "Transformer les idées en produits utiles, avec un code propre, un design soigné et un réel souci d'impact.",
->>>>>>> 965d327 (Personalize portfolio: CV content, EN/FR/ES i18n, animations, vibrant palette, Tailwind, hero photo✏️)
     getInTouch: "Me contacter",
     viewProjects: "Voir les projets",
     viewCv: "Voir le CV",
@@ -541,10 +520,7 @@ const fr: Dict = {
   },
   stats: {
     projects: { label: "Projets réalisés", caption: "De l'e-commerce aux chatbots IA" },
-<<<<<<< HEAD
-=======
     aria: "Points forts",
->>>>>>> 965d327 (Personalize portfolio: CV content, EN/FR/ES i18n, animations, vibrant palette, Tailwind, hero photo✏️)
     technologies: {
       label: "Technologies",
       caption: "JS/TS, Python, C#, React, Node et plus",
@@ -869,13 +845,10 @@ const es: Dict = {
     preferences: "Preferencias",
     toggleTheme: "Cambiar tema",
     chooseLanguage: "Elegir idioma",
-<<<<<<< HEAD
-=======
     skip: "Saltar al contenido",
     primaryNav: "Navegación principal",
     footerNav: "Navegación del pie de página",
     sitePreferences: "Preferencias del sitio",
->>>>>>> 965d327 (Personalize portfolio: CV content, EN/FR/ES i18n, animations, vibrant palette, Tailwind, hero photo✏️)
     light: "Claro",
     dark: "Oscuro",
   },
@@ -883,15 +856,9 @@ const es: Dict = {
     availability: "Disponible para trabajar",
     location: "Desarrollador Full-Stack · Colombo, Sri Lanka",
     line1: "Construyo apps full-stack",
-<<<<<<< HEAD
-    line2: "con IA integrada.",
-    intro:
-      "Graduado en Ingeniería de Software; construyo aplicaciones MERN, Next.js y ASP.NET con API RESTful, funciones en tiempo real y herramientas con IA — abierto a prácticas de full-stack o enfocadas en IA.",
-=======
     line2: "que la gente recuerda.",
     intro:
       "Convertir ideas en productos útiles, con código limpio, gran diseño y un enfoque en el impacto real.",
->>>>>>> 965d327 (Personalize portfolio: CV content, EN/FR/ES i18n, animations, vibrant palette, Tailwind, hero photo✏️)
     getInTouch: "Contáctame",
     viewProjects: "Ver proyectos",
     viewCv: "Ver CV",
@@ -957,10 +924,7 @@ const es: Dict = {
   },
   stats: {
     projects: { label: "Proyectos realizados", caption: "Del e-commerce a chatbots con IA" },
-<<<<<<< HEAD
-=======
     aria: "Destacados",
->>>>>>> 965d327 (Personalize portfolio: CV content, EN/FR/ES i18n, animations, vibrant palette, Tailwind, hero photo✏️)
     technologies: {
       label: "Tecnologías",
       caption: "JS/TS, Python, C#, React, Node y más",
